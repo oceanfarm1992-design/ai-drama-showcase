@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Cuttlefish: The Gentle Swimmers",
+      "narrator": "Pipi",
+      "creature": "cuttlefish",
+      "language": "en",
+      "learning_objective": "Look at that cuttlefish! It's resting on the ocean floor among the sand. Cuttlefish are known for their smooth swimming skills!",
+      "search_hook": "how do cuttlefish swim gracefully",
+      "footage_ids": [
+        "pixabay:277222",
+        "pixabay:277224",
+        "pixabay:277227",
+        "pixabay:277231"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261122-094800/episode.mp4",
+      "published_at": "2026-11-22T09:48:03.209398Z",
+      "episode_number": 233,
+      "series_length": 233
+    },
+    {
       "series_title": "Bini's Ocean Discovery",
       "title": "Bini's Ocean Discovery: From Sandy Beach to Icy Polar Seas",
       "narrator": "Bini & friends",
