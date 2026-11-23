@@ -2,6 +2,25 @@
   "episodes": [
     {
       "series_title": "Bini's Real Ocean",
+      "title": "Whales: The Amazing Breachers of the Sea",
+      "narrator": "Bini",
+      "creature": "whale",
+      "language": "en",
+      "learning_objective": "Wow! Look at that whale! It's swimming so gracefully in the ocean! Whales are known to breach out of the water, creating big splashes!",
+      "search_hook": "why do whales breach out of the water",
+      "footage_ids": [
+        "pexels:14146660",
+        "pexels:14146693",
+        "pixabay:244188",
+        "pixabay:376846"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261123-104618/episode.mp4",
+      "published_at": "2026-11-23T10:46:21.685315Z",
+      "episode_number": 234,
+      "series_length": 234
+    },
+    {
+      "series_title": "Bini's Real Ocean",
       "title": "Cuttlefish: The Gentle Swimmers",
       "narrator": "Pipi",
       "creature": "cuttlefish",
