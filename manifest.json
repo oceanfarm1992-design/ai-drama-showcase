@@ -2,6 +2,25 @@
   "episodes": [
     {
       "series_title": "Bini's Real Ocean",
+      "title": "Coral: The Colorful Underwater Architects",
+      "narrator": "Tula",
+      "creature": "coral",
+      "language": "en",
+      "learning_objective": "Look at the coral thriving underwater with a clownfish swimming nearby! Coral polyps work together to build their homes, creating beautiful reefs.",
+      "search_hook": "how do corals create their beautiful reefs",
+      "footage_ids": [
+        "pexels:35745442",
+        "pexels:36529185",
+        "pexels:36770616",
+        "pixabay:263254"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261124-122927/episode.mp4",
+      "published_at": "2026-11-24T12:29:30.542717Z",
+      "episode_number": 235,
+      "series_length": 235
+    },
+    {
+      "series_title": "Bini's Real Ocean",
       "title": "Whales: The Amazing Breachers of the Sea",
       "narrator": "Bini",
       "creature": "whale",
