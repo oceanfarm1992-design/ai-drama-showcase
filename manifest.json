@@ -2,6 +2,25 @@
   "episodes": [
     {
       "series_title": "Bini's Real Ocean",
+      "title": "Octopus: The Masters of Disguise",
+      "narrator": "Ollo",
+      "creature": "octopus",
+      "language": "en",
+      "learning_objective": "Look at this octopus swimming among the coral! It’s amazing how an octopus can change color and texture to blend in with its surroundings!",
+      "search_hook": "how can an octopus change color and texture",
+      "footage_ids": [
+        "pixabay:310715",
+        "pixabay:311062",
+        "pixabay:329833",
+        "pixabay:332342"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261125-111811/episode.mp4",
+      "published_at": "2026-11-25T11:18:15.323506Z",
+      "episode_number": 236,
+      "series_length": 236
+    },
+    {
+      "series_title": "Bini's Real Ocean",
       "title": "Coral: The Colorful Underwater Architects",
       "narrator": "Tula",
       "creature": "coral",
