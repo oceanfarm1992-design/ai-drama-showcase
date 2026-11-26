@@ -2,6 +2,25 @@
   "episodes": [
     {
       "series_title": "Bini's Real Ocean",
+      "title": "Sea Lions: The Playful Acrobats",
+      "narrator": "Dodo",
+      "creature": "sea lion",
+      "language": "en",
+      "learning_objective": "Wow! Look at that sea lion playing in the water with its trainers! Sea lions love to show off their awesome flips!",
+      "search_hook": "how do sea lions jump and play",
+      "footage_ids": [
+        "pexels:36060690",
+        "pexels:36118169",
+        "pixabay:120524",
+        "pixabay:134264"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261126-105406/episode.mp4",
+      "published_at": "2026-11-26T10:54:09.662467Z",
+      "episode_number": 237,
+      "series_length": 237
+    },
+    {
+      "series_title": "Bini's Real Ocean",
       "title": "Octopus: The Masters of Disguise",
       "narrator": "Ollo",
       "creature": "octopus",
