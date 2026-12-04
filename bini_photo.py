@@ -103,33 +103,54 @@ def _replicate_key():
     raise SystemExit("No REPLICATE_API_TOKEN")
 
 
-def _recent_subjects():
+def _history():
+    """Earlier daily photos, newest first (empty if the manifest can't be read)."""
     try:
         data = json.loads(urllib.request.urlopen(_MANIFEST_URL, context=_SSL, timeout=15).read())
     except Exception as exc:
         print(f"[history] manifest unavailable ({exc}); no repeat protection this run")
         return []
-    mine = [e for e in data.get("episodes", []) if e.get("series_title") == SERIES_TITLE]
-    return [e.get("creature") for e in mine[:_RECENT]]
+    return [e for e in data.get("episodes", []) if e.get("series_title") == SERIES_TITLE]
 
 
-def _words(subject):
-    """Title, kid-friendly fact, question and alt text for the picture."""
-    out = _openai([{"role": "system", "content":
-        "You write captions for a preschool (ages 2-6) ocean page, read aloud by parents. "
-        "Return JSON: {\"title\": \"3-6 word title\", \"fact\": \"one or two short sentences with one "
-        "simple, TRUE, well-known fact\", \"question\": \"one playful question for the child, e.g. "
-        "'Can you count its arms?'\", \"alt_text\": \"one sentence describing the picture for blind users\"}. "
-        "Warm, simple words. Nothing scary."},
-        {"role": "user", "content": f"Subject: {subject}. The picture shows: {SUBJECTS[subject]}."}])
-    for k in ("title", "fact", "question", "alt_text"):
-        if not isinstance(out.get(k), str) or not out[k].strip():
-            raise SystemExit(f"caption writer left out {k}")
-    return out
+def _norm(t):
+    return " ".join("".join(ch for ch in str(t).lower() if ch.isalnum() or ch == " ").split())
 
 
-def _paint(subject):
-    body = {"input": {"prompt": f"{SUBJECTS[subject]}. {_STYLE}", "aspect_ratio": "4:5",
+def _words(subject, history):
+    """A NEW scene for the picture plus its title, fact, question and alt
+    text. Every photo must be unique: the scene, title and fact may not
+    repeat anything posted before, even when the animal comes round again."""
+    before = [e for e in history if e.get("creature") == subject]
+    past_scenes = [e.get("scene") or SUBJECTS[subject] for e in before]
+    past_facts = [e.get("learning_objective", "") for e in before]
+    all_titles = {_norm(e.get("title", "")) for e in history}
+    ask = (f"Subject: {subject}. What it looks like: {SUBJECTS[subject]}.\n"
+           + (f"Scenes already shown (choose a clearly different pose, place, moment or company): "
+              f"{'; '.join(past_scenes)}\n" if past_scenes else "")
+           + (f"Facts already used (teach a different one): {'; '.join(past_facts)}\n" if past_facts else ""))
+    system = ("You plan one photo-style picture for a preschool (ages 2-6) ocean page and write its caption, "
+              "read aloud by parents. Return JSON: {\"scene\": \"one sentence describing exactly what the "
+              "picture shows: the animal, what it is doing, where, light and mood; real sea habitat; gentle\", "
+              "\"title\": \"3-6 word title\", \"fact\": \"one or two short sentences with one simple, TRUE, "
+              "well-known fact\", \"question\": \"one playful question for the child, e.g. 'Can you count "
+              "its arms?'\", \"alt_text\": \"one sentence describing the picture for blind users\"}. "
+              "Warm, simple words. Nothing scary: no hunting, no teeth, no danger.")
+    for attempt in range(3):
+        out = _openai([{"role": "system", "content": system}, {"role": "user", "content": ask}], temperature=1.0)
+        missing = [k for k in ("scene", "title", "fact", "question", "alt_text")
+                   if not isinstance(out.get(k), str) or not out[k].strip()]
+        if missing:
+            print(f"  caption attempt {attempt + 1}: missing {missing}"); continue
+        if _norm(out["title"]) in all_titles:
+            print(f"  caption attempt {attempt + 1}: title '{out['title']}' was used before")
+            ask += f"Do not use the title '{out['title']}' or any title used before.\n"; continue
+        return out
+    raise SystemExit("Could not write a new, unique caption — not posting a repeat.")
+
+
+def _paint(scene):
+    body = {"input": {"prompt": f"{scene}. {_STYLE}", "aspect_ratio": "4:5",
                       "output_format": "jpg", "safety_tolerance": 2}}
     headers = {"Authorization": f"Bearer {_replicate_key()}", "User-Agent": _UA,
                "Content-Type": "application/json", "Prefer": "wait=60"}
@@ -148,7 +169,7 @@ def _paint(subject):
                                   context=_SSL, timeout=60).read()
 
 
-def _check(jpg, subject):
+def _check(jpg, subject, scene):
     """(ok, reason). The picture must pass every test to be posted."""
     img = Image.open(io.BytesIO(jpg)).convert("RGB")
     img.thumbnail((1024, 1024))
@@ -157,7 +178,7 @@ def _check(jpg, subject):
     verdict = _openai([{"role": "user", "content": [
         {"type": "text", "text":
             f"This picture will be posted on a preschool page as a '{subject}'. It should show: "
-            f"{SUBJECTS[subject]}. Look closely and reply with JSON only: "
+            f"{scene}. Look closely and reply with JSON only: "
             '{"right_subject": true/false, "anatomy_ok": true/false, "has_text": true/false, '
             '"kid_safe": true/false, "problem": "short reason if anything fails, else empty"}. '
             f"right_subject = it clearly is a {subject} as described. anatomy_ok = false if any animal has "
@@ -190,17 +211,18 @@ def _brand(jpg):
 def make_photo(out_path, subject=None):
     if subject and subject not in SUBJECTS:
         raise SystemExit(f"Unknown subject '{subject}'. Choose one of: {', '.join(SUBJECTS)}")
-    recent = _recent_subjects()
+    history = _history()
+    recent = [e.get("creature") for e in history[:_RECENT]]
     subject = subject or random.choice([s for s in SUBJECTS if s not in recent] or list(SUBJECTS))
-    print(f"PHOTO: {subject}")
-    words = _words(subject)
+    words = _words(subject, history)
+    print(f"PHOTO: {subject} — {words['scene']}")
     for attempt in range(1, _ATTEMPTS + 1):
         try:
-            jpg = _paint(subject)
+            jpg = _paint(words["scene"])
         except (RuntimeError, urllib.error.URLError) as exc:
             print(f"  attempt {attempt}: generation failed ({exc})")
             continue
-        ok, why = _check(jpg, subject)
+        ok, why = _check(jpg, subject, words["scene"])
         if ok:
             # The logo-free original is kept too: the weekly photo video
             # reframes each picture and stamps its own logo.
@@ -215,6 +237,7 @@ def make_photo(out_path, subject=None):
         raise SystemExit(f"No picture of a {subject} passed the check in {_ATTEMPTS} tries — not posting today.")
     meta = {"title": words["title"], "series_title": SERIES_TITLE, "creature": subject,
             "fact": words["fact"], "question": words["question"], "alt_text": words["alt_text"],
+            "scene": words["scene"],
             "raw_file": pathlib.Path(raw_path).name}
     pathlib.Path("photo_meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     return meta

@@ -18,10 +18,8 @@ from bini_real_script import CREATURES, generate_real_episode
 
 SERIES_TITLE = "Bini's Real Ocean"
 _MANIFEST_URL = "https://raw.githubusercontent.com/oceanfarm1992-design/ai-drama-showcase/master/manifest.json"
-_RECENT_CREATURES = 15   # with 21 creatures and 1 episode/day, no animal repeats within 15 days
-_RECENT_EPISODES_FOR_CLIPS = 15   # clips from these are never reused
-_SOFT_EPISODES_FOR_CLIPS = 60     # clips from these are only used if nothing fresher fits
-_RECENT_TITLES = 30
+_RECENT_CREATURES = 20   # with 30 animals and 1 episode/day, no animal repeats within 20 days
+_RECENT_TITLES = 30      # shown to the writer; uniqueness is checked against ALL titles
 _MIN_SEGMENTS = 2
 _CREATURE_ATTEMPTS = 3   # creatures tried before giving up when footage won't verify
 _MUSIC_GAIN = 0.15
@@ -29,13 +27,13 @@ _END_CARD_SEC = 1.8
 
 
 def _recent_history():
-    """Best-effort (creatures, hard_clips, soft_clips, titles, angles) from the most
-    recent episodes in the public manifest, so a new episode avoids repeating
-    them. Public repo, no auth needed; any failure just means no exclusion."""
+    """Best-effort (recent creatures, every clip ever used, recent titles, angles
+    per creature, every title, every question) from the public manifest, so
+    a new episode repeats nothing. Any failure just means no exclusion."""
     try:
         data = json.loads(urllib.request.urlopen(_MANIFEST_URL, context=sr._SSL, timeout=10).read())
     except Exception:
-        return [], set(), set(), [], {}
+        return [], set(), [], {}, [], []
     eps = [e for e in data.get("episodes", []) if e.get("series_title") == SERIES_TITLE]
     # Clips are excluded across every series (the weekly Ocean Discovery uses
     # dozens), so a daily short never replays footage from last week's long one.
@@ -45,8 +43,8 @@ def _recent_history():
         c = ep.get("creature") or next((c for c in CREATURES if c in ep.get("title", "").lower()), None)
         if c:
             creatures.append(c)
-    clips = {i for ep in everything[:_RECENT_EPISODES_FOR_CLIPS] for i in ep.get("footage_ids", [])}
-    soft = {i for ep in everything[:_SOFT_EPISODES_FOR_CLIPS] for i in ep.get("footage_ids", [])}
+    # Every video must be new: no clip any series has ever used is reused.
+    clips = {i for ep in everything for i in ep.get("footage_ids", [])}
     titles = [ep.get("title", "") for ep in eps[:_RECENT_TITLES]]
     # Every earlier title + search question per creature, so a returning
     # animal gets a fresh angle instead of a near-identical episode.
@@ -55,7 +53,9 @@ def _recent_history():
         c = ep.get("creature") or next((c for c in CREATURES if c in ep.get("title", "").lower()), None)
         if c:
             angles.setdefault(c, []).extend(x for x in (ep.get("title"), ep.get("search_hook")) if x)
-    return creatures, clips, soft - clips, titles, angles
+    all_titles = [ep.get("title", "") for ep in eps]
+    all_hooks = [ep.get("search_hook", "") for ep in eps]
+    return creatures, clips, titles, angles, all_titles, all_hooks
 
 
 def _pick_theme(theme, recent_creatures):
@@ -137,13 +137,14 @@ def _objective(text):
 
 
 def build_real_episode(theme, out_path, character="bini"):
-    recent_creatures, recent_clips, older_clips, recent_titles, angles = _recent_history()
+    recent_creatures, recent_clips, recent_titles, angles, all_titles, all_hooks = _recent_history()
+    older_clips = set()  # nothing old is "allowed but tried last" any more: used means never again
     name = character.title()
     tried = []
     for attempt in range(_CREATURE_ATTEMPTS):
         pick = _pick_theme(theme, recent_creatures + tried)
-        episode = generate_real_episode(pick, character,
-                                        avoid_titles=recent_titles + angles.get(pick, [])[:12])
+        episode = generate_real_episode(pick, character, avoid_titles=all_titles, avoid_hooks=all_hooks,
+                                        prompt_avoid=angles.get(pick, []) + recent_titles)
         creature = episode["creature"]
         title = episode.get("title", f"{name}'s Real Ocean: {creature}")
         hook = episode.get("search_hook", "").strip()

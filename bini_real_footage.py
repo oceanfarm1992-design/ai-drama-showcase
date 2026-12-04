@@ -184,7 +184,9 @@ def _vision_check(video_path, duration, subject, ff_exe, kind="animal"):
                   '"is_food": true/false, "kid_safe": true/false, "shows": "..."}. '
                   f"subject_visible = a real {subject} is clearly the main subject in most frames (not a tiny "
                   "speck, not a different animal, not a toy, drawing or ride). "
-                  f"alive_in_habitat = the {subject} is a living animal in the sea, on a shore, or in an aquarium "
+                  f"alive_in_habitat = the {subject} is a living animal in the SEA, on a sea beach or rocky sea "
+                  "shore, or in a public sea aquarium (false for rivers, lakes, ponds, swamps or muddy riverbanks, "
+                  "and false for freshwater or land look-alikes such as tortoises, terrapins or pond turtles) "
                   "(false if it is dead, dried, a shell or decoration, held out of water, or a cartoon/toy/costume). "
                   "is_food = ANY frame shows food or eating by people: cooking, a pan or wok, a plate or dish, "
                   "a restaurant, sushi, a drink or glass, a fish market, or a caught animal. "
@@ -234,7 +236,10 @@ def _ranked(cands, used, avoid, subject, exclude=()):
             continue
         if c[0] not in seen:
             seen.add(c[0]); pool.append(c)
-    fresh = [c for c in pool if c[0] not in used] or pool
+    # Every video must be new: a clip any earlier video used is never offered
+    # again (no "best available" reuse). If nothing fresh is left, the caller
+    # drops the segment or switches to another animal.
+    fresh = [c for c in pool if c[0] not in used]
     random.shuffle(fresh)
     # stable sort: relevant first, then not-recently-used, random within
     fresh.sort(key=lambda c: (not _mentions(c[2], subject), c[0] in avoid))
