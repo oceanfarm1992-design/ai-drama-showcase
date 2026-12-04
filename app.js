@@ -34,7 +34,7 @@ function renderEpisodes(episodes) {
     heading.textContent = seriesTitle;
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = `${eps.length} EPISODES`;
+    badge.textContent = `${eps.length} ${eps[0].image_url ? "PHOTOS" : "EPISODES"}`;
     heading.appendChild(badge);
     block.appendChild(heading);
 
@@ -54,10 +54,20 @@ function renderCard(ep) {
   const card = document.createElement("article");
   card.className = "episode-card";
 
-  const video = document.createElement("video");
-  video.src = ep.video_url;
-  video.controls = true;
-  video.preload = "none";
+  // Daily photos carry image_url; everything else is a video.
+  let media;
+  if (ep.image_url) {
+    media = document.createElement("img");
+    media.src = ep.image_url;
+    media.alt = ep.alt_text || ep.title || "Ocean photo";
+    media.loading = "lazy";
+  } else {
+    media = document.createElement("video");
+    media.src = ep.video_url;
+    media.controls = true;
+    media.preload = "none";
+    media.setAttribute("aria-label", ep.title || "Episode video");
+  }
 
   const meta = document.createElement("div");
   meta.className = "episode-meta";
@@ -68,11 +78,9 @@ function renderCard(ep) {
     <p class="ep-title">${escapeHtml(ep.title)}</p>
     ${hook ? `<p class="ep-hook">${escapeHtml(hook)}</p>` : ""}
     ${ep.learning_objective ? `<p class="ep-fact">${escapeHtml(ep.learning_objective)}</p>` : ""}
-    <p class="ep-num">${byline}Episode ${ep.episode_number}</p>
+    <p class="ep-num">${byline}${ep.image_url ? "Photo" : "Episode"} ${ep.episode_number}${ep.image_url ? " · AI-generated picture" : ""}</p>
   `;
-  video.setAttribute("aria-label", ep.title || "Episode video");
-
-  card.appendChild(video);
+  card.appendChild(media);
   card.appendChild(meta);
   return card;
 }
