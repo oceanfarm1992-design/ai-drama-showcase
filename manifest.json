@@ -1,6 +1,18 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "The Colorful Lionfish",
+      "creature": "lionfish",
+      "learning_objective": "Lionfish have beautiful, spiky fins. They live in warm ocean waters.",
+      "alt_text": "A red lionfish with striped fins swims gracefully in deep blue water.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261204-143220/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-04T14:32:22.140612Z",
+      "episode_number": 1,
+      "series_length": 1
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Lions: The Playful Acrobats",
       "narrator": "Dodo",
