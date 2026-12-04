@@ -9,7 +9,7 @@ Two layouts: PORTRAIT (720x1280, the shorts and TikTok) and LANDSCAPE
 (1280x720, the weekly long video on Facebook/YouTube). One narration can be
 drawn in both at once so the voice and lip-sync are made only once.
 """
-import math, wave
+import functools, math, wave
 from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageDraw
@@ -33,6 +33,9 @@ class Layout:
     text_max_w: int
     sub_size: int
     hook_size: int
+    logo_w: int           # SEABiNi logo width in px
+    logo_x: int           # left edge; negative = measured from the right edge
+    logo_y: int
 
 
 # Real footage isn't directed by us, so we never know where in frame the
@@ -40,14 +43,38 @@ class Layout:
 # as a small "narrator bubble" at the left. It's raised off the very bottom
 # because TikTok / Shorts / Reels all overlay their own username + caption
 # text on the bottom-left ~20% of the video; text stays clear of the
-# right-side action buttons.
+# right-side action buttons. The logo sits top-right, below the platforms'
+# top bar (TikTok's LIVE button owns the top-left corner) and above the
+# action buttons; the opening question moved down a little to make room.
 PORTRAIT = Layout(w=720, h=1280, corner_scale=0.55, corner_x=int(720 * 0.24), corner_y=int(1280 * 0.74),
-                  sub_y=int(1280 * 0.57), hook_y=int(1280 * 0.17), text_max_w=560, sub_size=46, hook_size=54)
+                  sub_y=int(1280 * 0.57), hook_y=int(1280 * 0.21), text_max_w=560, sub_size=46, hook_size=54,
+                  logo_w=170, logo_x=-24, logo_y=120)
 # Wide screens (TV, tablet, desktop) have no overlaid app UI except the
 # progress bar, so subtitles sit low and centred and the narrator is smaller.
 LANDSCAPE = Layout(w=1280, h=720, corner_scale=0.40, corner_x=int(1280 * 0.10), corner_y=int(720 * 0.74),
-                   sub_y=int(720 * 0.86), hook_y=int(720 * 0.14), text_max_w=900, sub_size=40, hook_size=48)
+                   sub_y=int(720 * 0.86), hook_y=int(720 * 0.23), text_max_w=900, sub_size=40, hook_size=48,
+                   logo_w=200, logo_x=24, logo_y=20)
 LAYOUTS = {"portrait": PORTRAIT, "landscape": LANDSCAPE}
+
+
+_LOGO = sr.ASSET / "brand" / "seabini_logo.png"
+
+
+@functools.lru_cache(maxsize=None)
+def _logo(layout):
+    """(logo image, top-left position) for a layout, or None if the file is missing."""
+    if not _LOGO.exists():
+        return None
+    logo = Image.open(_LOGO).convert("RGBA")
+    logo = logo.resize((layout.logo_w, int(logo.height * layout.logo_w / logo.width)), Image.LANCZOS)
+    x = layout.logo_x if layout.logo_x >= 0 else layout.w + layout.logo_x - logo.width
+    return logo, (x, layout.logo_y)
+
+
+def stamp_logo(win, layout):
+    got = _logo(layout)
+    if got:
+        win.alpha_composite(*got)
 
 
 def _wrap(draw, text, font, max_w):
@@ -150,6 +177,7 @@ def render_real_scenes(text, clips, tag, character="bini", hook_text=None, subti
             px = lay.corner_x + 12 * math.sin(t * 0.45)
             py = lay.corner_y + 10 * math.sin(t * 1.5)
             win.alpha_composite(im2, (int(px - im2.width / 2), int(py - im2.height / 2)))
+            stamp_logo(win, lay)
             if hook_text and t < HOOK_SECONDS:
                 _draw_block(win, hook_text, lay.hook_y, lay.hook_size, True, lay.text_max_w)
             if chunk:

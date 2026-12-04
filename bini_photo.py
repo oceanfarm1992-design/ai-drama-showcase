@@ -202,6 +202,10 @@ def make_photo(out_path, subject=None):
             continue
         ok, why = _check(jpg, subject)
         if ok:
+            # The logo-free original is kept too: the weekly photo video
+            # reframes each picture and stamps its own logo.
+            raw_path = str(pathlib.Path(out_path).with_name(pathlib.Path(out_path).stem + "_raw.jpg"))
+            pathlib.Path(raw_path).write_bytes(jpg)
             jpg = _brand(jpg)  # after the check, which rejects any text in the picture
             pathlib.Path(out_path).write_bytes(jpg)
             print(f"  attempt {attempt}: passed the check -> {out_path} ({len(jpg)} bytes)")
@@ -210,7 +214,8 @@ def make_photo(out_path, subject=None):
     else:
         raise SystemExit(f"No picture of a {subject} passed the check in {_ATTEMPTS} tries — not posting today.")
     meta = {"title": words["title"], "series_title": SERIES_TITLE, "creature": subject,
-            "fact": words["fact"], "question": words["question"], "alt_text": words["alt_text"]}
+            "fact": words["fact"], "question": words["question"], "alt_text": words["alt_text"],
+            "raw_file": pathlib.Path(raw_path).name}
     pathlib.Path("photo_meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     return meta
 
