@@ -38,6 +38,7 @@ _RETRY_DELAYS = (5, 15, 45)  # seconds between attempts on GitHub 5xx / network 
 _UNREADABLE = "could not be read"
 _UNREADABLE_RETRY_SEC = 90
 DISCOVERY = "Bini's Ocean Discovery"
+PHOTO_WEEK = "Bini's Ocean Photos of the Week"
 
 _CREATE_POST = """
 mutation CreatePost($input: CreatePostInput!) {
@@ -159,6 +160,12 @@ def _discovery_captions(title: str, search_hook: str, chapters: list, minutes: i
 
 def _captions(title: str, objective: str, series_title: str = "SEABINI", narrator: str = "Bini",
               search_hook: str = "", creature: str = "") -> dict:
+    if series_title == PHOTO_WEEK:
+        text = (f"🌊 {title}!\n\nBini looks back at this week's ocean pictures, one sea animal at a time. "
+                f"{objective} 🐠\n\n🎨 AI-generated pictures · a new ocean picture every day!")
+        return {"youtube": f"{text}\n\n▶️ All episodes: {SITE_URL}\n\n{_REAL_TAGS_YT}",
+                "tiktok": f"{text} {_REAL_TAGS_TT}",
+                "facebook": f"{text}\n\n▶️ All episodes: {SITE_URL}\n\n{_REAL_TAGS_FB}"}
     if series_title == "Bini's Real Ocean":
         # Lead with the question exactly as a curious viewer would type it
         # into search — this is the actual SEO lever (matching real search
@@ -222,6 +229,8 @@ def _video_titles(title: str, series_title: str, search_hook: str, creature: str
     search signal, so real-footage episodes lead with the search question,
     then "<animal> for kids". No #Shorts: YouTube detects Shorts by format,
     and the tag only spent characters."""
+    if series_title == PHOTO_WEEK:
+        return f"{title} 🌊 Sea Animals for Kids"[:100], f"{title} 🌊"[:90]
     if series_title == DISCOVERY:
         hook = f"{search_hook[0].upper()}{search_hook[1:]}?" if search_hook else ""
         full = f"{hook} 🌊 {title}" if hook else title
@@ -250,7 +259,7 @@ def _buffer_post(channel_id: str, service: str, video_url: str,
             "title": yt_title,
             "privacy": "public",
             # Real nature footage is Education (27); the cartoon is Film & Animation (1)
-            "categoryId": "27" if series_title in ("Bini's Real Ocean", DISCOVERY) else "1",
+            "categoryId": "27" if series_title in ("Bini's Real Ocean", DISCOVERY, PHOTO_WEEK) else "1",
             "madeForKids": True,
             "isAiGenerated": True,
             "embeddable": True,
@@ -378,11 +387,16 @@ def _photo_post(channel_id: str, service: str, image_url: str, text: str, title:
 def publish_photo(image_path: str, meta: dict, platforms=("facebook", "tiktok")) -> str:
     """Daily photo: release asset + manifest entry + Facebook/TikTok photo posts.
     The caption says plainly that the picture is AI-made."""
-    image_url = _upload_release([image_path], meta["title"])[0]
-    _add_to_manifest({"series_title": PHOTO_SERIES, "title": meta["title"], "creature": meta["creature"],
-                      "learning_objective": meta["fact"], "alt_text": meta["alt_text"], "image_url": image_url,
-                      "footage_ids": [], "published_at": datetime.datetime.utcnow().isoformat() + "Z"},
-                     PHOTO_SERIES, meta["title"], image_url)
+    raw = pathlib.Path(image_path).with_name(meta["raw_file"]) if meta.get("raw_file") else None
+    urls = _upload_release([image_path] + ([str(raw)] if raw and raw.exists() else []), meta["title"])
+    image_url = urls[0]
+    entry = {"series_title": PHOTO_SERIES, "title": meta["title"], "creature": meta["creature"],
+             "learning_objective": meta["fact"], "question": meta.get("question", ""),
+             "alt_text": meta["alt_text"], "image_url": image_url,
+             "footage_ids": [], "published_at": datetime.datetime.utcnow().isoformat() + "Z"}
+    if len(urls) > 1:
+        entry["image_raw_url"] = urls[1]  # logo-free copy for the weekly photo video
+    _add_to_manifest(entry, PHOTO_SERIES, meta["title"], image_url)
     tag = _creature_tag(meta["creature"])
     body = f"🌊 {meta['title']}\n\n{meta['fact']}\n\n{meta['question']} 💙\n\n🎨 AI-generated picture"
     texts = {"facebook": f"{body} · Bini's Ocean Photo of the Day\n\n▶️ Ocean videos for kids: {SITE_URL}\n\n"

@@ -1,0 +1,89 @@
+name: Bini's Ocean Photos of the Week (video)
+
+on:
+  schedule:
+    # Sundays, after that day's photo (~13:20 UTC). Off the hour on purpose.
+    - cron: '50 15 * * 0'
+  workflow_dispatch:
+
+# Lets the automatic GITHUB_TOKEN create releases and commit the manifest.
+permissions:
+  contents: write
+
+# Same group as everything else that commits manifest.json.
+concurrency:
+  group: real-ocean-publish
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install system deps (ffmpeg)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Cache Rhubarb Lip Sync
+        id: rhubarb-cache
+        uses: actions/cache@v5
+        with:
+          path: rhubarb
+          key: rhubarb-1.14.0-linux
+
+      - name: Download Rhubarb Lip Sync
+        if: steps.rhubarb-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -sL -o rhubarb.zip "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip"
+          mkdir -p rhubarb
+          unzip -q rhubarb.zip -d rhubarb
+          chmod +x rhubarb/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb
+
+      - name: Cache Kokoro TTS model
+        id: kokoro-cache
+        uses: actions/cache@v5
+        with:
+          path: kokoro_model
+          key: kokoro-v1.0-int8
+
+      - name: Download Kokoro TTS model
+        if: steps.kokoro-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p kokoro_model
+          curl -sL -o kokoro_model/kokoro-v1.0.int8.onnx "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.int8.onnx"
+          curl -sL -o kokoro_model/voices-v1.0.bin "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin"
+
+      - name: Install Python deps
+        run: |
+          pip install --quiet -r requirements.txt
+
+      - name: Render the week's photos into one video
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SEABINI_RHUBARB: ${{ github.workspace }}/rhubarb/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb
+          SEABINI_VOICE_ENGINE: kokoro
+          SEABINI_KOKORO_MODEL: ${{ github.workspace }}/kokoro_model/kokoro-v1.0.int8.onnx
+          SEABINI_KOKORO_VOICES: ${{ github.workspace }}/kokoro_model/voices-v1.0.bin
+        run: python bini_photo_week.py week.mp4
+
+      - name: Publish (GitHub Release + manifest + YouTube/TikTok/Facebook via Buffer)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          cat episode_meta.json
+          python seabini_publish.py week.mp4 --meta episode_meta.json
+
+      - name: Upload video as workflow artifact (backup)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: bini-photo-week
+          path: week.mp4
+          if-no-files-found: ignore
+          retention-days: 7
