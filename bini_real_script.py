@@ -20,6 +20,10 @@ CREATURES = [
     "sea turtle", "dolphin", "coral", "sea anemone", "penguin", "seal",
     "sea lion", "stingray", "manta ray", "whale shark", "whale", "pelican",
     "shrimp", "sea urchin", "cuttlefish",
+    # Added 2026-12-04 so topics come round less often (each had 8-70 clips
+    # whose metadata names it when probed on 2026-11-13).
+    "flamingo", "heron", "seagull", "polar bear", "sea snail", "hermit crab",
+    "sea otter", "sea slug", "tropical fish",
 ]
 _MIN_NARRATION_WORDS = 45  # ~20s of speech; below this episodes felt too thin (one was 15s)
 
@@ -117,25 +121,33 @@ def _norm_title(t: str) -> str:
     return re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()
 
 
-def _title_problem(ep: dict, avoid_titles: list) -> str:
+def _title_problem(ep: dict, avoid_titles: list, avoid_hooks: list = ()) -> str:
     """Soft check: a stale title is worth a retry but never fails the run."""
     t = _norm_title(ep.get("title", ""))
     if "closer look" in t:
         return "generic 'A Closer Look' title"
+    if _norm_title(ep.get("search_hook", "")) in {_norm_title(h) for h in avoid_hooks}:
+        return "search question repeats an earlier episode"
     if t in {_norm_title(a) for a in avoid_titles}:
         return "title repeats a recent episode"
     return ""
 
 
-def generate_real_episode(theme: str = "", character: str = "bini", avoid_titles: list = None) -> dict:
+def generate_real_episode(theme: str = "", character: str = "bini", avoid_titles: list = None,
+                          avoid_hooks: list = None, prompt_avoid: list = None) -> dict:
+    """`avoid_titles`/`avoid_hooks`: every earlier title and search question
+    (checked exactly; a repeat is rewritten). `prompt_avoid`: the shortlist
+    shown to the writer (this animal's earlier angles + recent titles)."""
     avoid_titles = [t for t in (avoid_titles or []) if t]
+    avoid_hooks = [h for h in (avoid_hooks or []) if h]
+    shown = [t for t in (prompt_avoid if prompt_avoid is not None else avoid_titles) if t]
     creature_hint = ", ".join(CREATURES)
     user = (f"Write today's Bini's Real Ocean episode. Theme/creature seed: {theme}.\n"
             if theme else
             f"Write today's Bini's Real Ocean episode about any one of these (or a similar) sea creature: {creature_hint}.\n")
-    if avoid_titles:
-        user += ("Recent episode titles (pick a fresh angle and a title unlike these): "
-                 + "; ".join(avoid_titles) + "\n")
+    if shown:
+        user += ("Earlier episodes already used these titles and questions. Pick a DIFFERENT behaviour or fact "
+                 "and a new title and question, unlike all of these: " + "; ".join(shown[:60]) + "\n")
     body = {
         "model": "gpt-4o-mini",
         "response_format": {"type": "json_object"},
@@ -144,7 +156,7 @@ def generate_real_episode(theme: str = "", character: str = "bini", avoid_titles
                      {"role": "user", "content": user}],
     }
     probs, usable = [], None
-    for attempt in range(3):
+    for attempt in range(5):
         req = urllib.request.Request(
             "https://api.openai.com/v1/chat/completions",
             data=json.dumps(body).encode(),
@@ -158,14 +170,20 @@ def generate_real_episode(theme: str = "", character: str = "bini", avoid_titles
         else:
             probs = _problems(ep)
             if not probs:
-                stale = _title_problem(ep, avoid_titles)
+                stale = _title_problem(ep, avoid_titles, avoid_hooks)
                 if not stale:
                     return ep
                 usable = usable or ep
                 probs = [stale]
         print(f"[script] attempt {attempt + 1} unusable: {'; '.join(probs)}")
     if usable:
-        print(f"[script] keeping a valid script despite: {'; '.join(probs)}")
+        # Still a repeat after 5 tries: make the title unique rather than publish a duplicate.
+        behaviour = (usable.get("segments") or [{}])[0].get("behavior", "").strip().title()
+        usable["title"] = f"{usable['title']}: {behaviour}" if behaviour else usable["title"]
+        n, base = 2, usable["title"]
+        while _norm_title(usable["title"]) in {_norm_title(a) for a in avoid_titles}:
+            usable["title"] = f"{base} (Part {n})"; n += 1
+        print(f"[script] renamed to a unique title: {usable['title']}")
         return usable
     raise SystemExit(f"Script generation failed after 3 attempts: {'; '.join(probs)}")
 

@@ -110,6 +110,9 @@ Return ONLY JSON:
         probs = [f"missing {k}" for k in ("title", "search_hook", "intro", "outro") if not _str(f, k)]
         if not probs and len(f["intro"].split()) < 25:
             probs.append("intro too short")
+        # Every video must be new: never reuse an earlier week's title.
+        if not probs and f["title"].strip().lower() in {t.strip().lower() for t in avoid_titles}:
+            probs.append("title was used before")
         return probs
     return _retrying("frame", lambda: _chat(system, user), problems)
 

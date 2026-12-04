@@ -32,8 +32,7 @@ _MIN_CHAPTER_SEGMENTS = 3     # fewer verified clips than this: skip the habitat
 _MIN_HABITATS = 3             # fewer habitats than this: not a real journey, do not publish
 _CARD_SEC, _END_CARD_SEC = 2.5, 3.0
 _MUSIC_GAIN = 0.12
-_HARD_CLIP_ENTRIES = 40       # clips in the newest manifest entries (any series) are never reused
-_SOFT_CLIP_ENTRIES = 150      # older ones only if nothing fresher passes
+# Every video must be new: clips used by any earlier video are never reused.
 _GUIDES = ["tula", "ollo", "dodo", "pipi", "bini"]
 # ~2 Mbps cap keeps a 10-minute 720p file around 150 MB for Buffer to fetch.
 _X264 = ["-crf", "27", "-maxrate", "2000k", "-bufsize", "4000k"]
@@ -52,11 +51,11 @@ def _history():
         print(f"[history] manifest unavailable ({exc}); no repeat protection this run")
         return [], [], set(), set()
     eps = data.get("episodes", [])
-    hard = {i for e in eps[:_HARD_CLIP_ENTRIES] for i in e.get("footage_ids", [])}
-    soft = {i for e in eps[:_SOFT_CLIP_ENTRIES] for i in e.get("footage_ids", [])} - hard
+    hard = {i for e in eps for i in e.get("footage_ids", [])}
+    soft = set()
     mine = [e for e in eps if e.get("series_title") == SERIES_TITLE]
     seen = [h for e in mine for h in e.get("habitats", [])]
-    return seen, [e.get("title", "") for e in mine[:10]], hard, soft
+    return seen, [e.get("title", "") for e in mine], hard, soft
 
 
 def _pick_habitats(seen, forced=None):

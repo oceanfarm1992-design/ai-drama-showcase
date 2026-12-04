@@ -392,6 +392,7 @@ def publish_photo(image_path: str, meta: dict, platforms=("facebook", "tiktok"))
     image_url = urls[0]
     entry = {"series_title": PHOTO_SERIES, "title": meta["title"], "creature": meta["creature"],
              "learning_objective": meta["fact"], "question": meta.get("question", ""),
+             "scene": meta.get("scene", ""),
              "alt_text": meta["alt_text"], "image_url": image_url,
              "footage_ids": [], "published_at": datetime.datetime.utcnow().isoformat() + "Z"}
     if len(urls) > 1:
