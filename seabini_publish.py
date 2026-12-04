@@ -4,6 +4,7 @@ YouTube / TikTok / Facebook via Buffer's GraphQL API.
 
 Env: GH_TOKEN (the workflow's GITHUB_TOKEN), BUFFER_API_KEY.
 Run: python seabini_publish.py <video.mp4> --meta episode_meta.json
+     python seabini_publish.py <photo.jpg> --photo photo_meta.json   (daily photo)
 The meta file may limit "platforms", set "facebook_type" ("post" for
 long-form video; the default "reel" is for shorts), add "extra_videos"
 ({cut name: file}) uploaded to the same release, and pick a cut per
@@ -350,6 +351,52 @@ def _post_all_channels(video_url: str, title: str, objective: str, series_title:
     return failed
 
 
+PHOTO_SERIES = "Bini's Ocean Photo"
+_PHOTO_TAGS_TT = "#oceananimals #sealife #animalsforkids #kidslearning #oceanforkids"
+_PHOTO_TAGS_FB = "#OceanAnimals #SeaLife #AnimalsForKids #KidsLearning #Preschool #OceanForKids"
+
+
+def _photo_post(channel_id: str, service: str, image_url: str, text: str, title: str, alt_text: str) -> bool:
+    metadata = {}
+    if service == "facebook":
+        metadata["facebook"] = {"type": "post"}
+    if service == "tiktok":
+        metadata["tiktok"] = {"title": title[:90], "isAiGenerated": True}
+    post_input = {"channelId": channel_id, "text": text, "mode": "shareNow", "schedulingType": "automatic",
+                  "needsApproval": False, "metadata": metadata,
+                  "assets": [{"image": {"url": image_url, "metadata": {"altText": alt_text}}}]}
+    resp = _buffer_gql(_CREATE_POST, {"input": post_input}) or {}
+    data = (resp.get("data") or {}).get("createPost") or {}
+    if data.get("__typename") == "PostActionSuccess" and data.get("post"):
+        post = data["post"]
+        print(f"[Buffer:{service}] Queued → id={post['id']} status={post['status']}")
+        return str(post.get("status", "")).lower() != "error"
+    print(f"[Buffer:{service}] {data.get('__typename')}: {data.get('message') or resp.get('errors') or resp}")
+    return False
+
+
+def publish_photo(image_path: str, meta: dict, platforms=("facebook", "tiktok")) -> str:
+    """Daily photo: release asset + manifest entry + Facebook/TikTok photo posts.
+    The caption says plainly that the picture is AI-made."""
+    image_url = _upload_release([image_path], meta["title"])[0]
+    _add_to_manifest({"series_title": PHOTO_SERIES, "title": meta["title"], "creature": meta["creature"],
+                      "learning_objective": meta["fact"], "alt_text": meta["alt_text"], "image_url": image_url,
+                      "footage_ids": [], "published_at": datetime.datetime.utcnow().isoformat() + "Z"},
+                     PHOTO_SERIES, meta["title"], image_url)
+    tag = _creature_tag(meta["creature"])
+    body = f"🌊 {meta['title']}\n\n{meta['fact']}\n\n{meta['question']} 💙\n\n🎨 AI-generated picture"
+    texts = {"facebook": f"{body} · Bini's Ocean Photo of the Day\n\n▶️ Ocean videos for kids: {SITE_URL}\n\n"
+                         f"{tag} {_PHOTO_TAGS_FB}".strip(),
+             "tiktok": f"{body}\n\n{tag.lower()} {_PHOTO_TAGS_TT}".strip()}
+    failed = [svc for svc in platforms
+              if not _photo_post(_BUFFER_CHANNELS[svc], svc, image_url, texts[svc], meta["title"], meta["alt_text"])]
+    if failed and len(failed) == len(platforms):
+        raise SystemExit(f"[Buffer] Photo posting failed for every channel: {', '.join(failed)}")
+    for svc in failed:
+        print(f"::warning::[Buffer:{svc}] photo post failed; it is still on the site")
+    return image_url
+
+
 def _retryable(exc) -> bool:
     if isinstance(exc, urllib.error.HTTPError):
         return exc.code >= 500 or exc.code == 429
@@ -493,6 +540,31 @@ def _put_manifest(manifest_data: dict, title: str, sha=None):
     print(f"[Manifest] Updated in {REPO}")
 
 
+def _add_to_manifest(entry: dict, series_title: str, title: str, url: str):
+    """Insert `entry` at the top of manifest.json, numbered within its series."""
+    for attempt, delay in enumerate((*_RETRY_DELAYS, None)):
+        # Retry on conflicts (another run updated the manifest meanwhile) and
+        # transient errors. A 5xx PUT may still have committed, so skip the
+        # insert if this episode is already there.
+        try:
+            manifest, sha = _get_manifest()
+            if any(e.get("video_url") == url or e.get("image_url") == url for e in manifest["episodes"]):
+                print("[Manifest] Entry already present")
+                break
+            # max+1, not count+1: episodes can be removed from the manifest
+            n = max((e.get("episode_number", 0) for e in manifest["episodes"]
+                     if e.get("series_title") == series_title), default=0) + 1
+            manifest["episodes"].insert(0, dict(entry, episode_number=n, series_length=n))
+            _put_manifest(manifest, title, sha)
+            break
+        except Exception as exc:
+            conflict = isinstance(exc, urllib.error.HTTPError) and exc.code in (409, 422)
+            if delay is None or not (conflict or _retryable(exc)):
+                raise
+            print(f"[Manifest] {exc}, retrying in {delay}s...")
+            time.sleep(delay)
+
+
 def publish(video_path: str, title: str, language: str = "en",
             objective: str = "a fun ocean discovery",
             series_title: str = SERIES_TITLE,
@@ -530,27 +602,7 @@ def publish(video_path: str, title: str, language: str = "en",
         entry["chapters"] = chapters
     if "landscape" in cut_urls:
         entry["video_url_wide"] = cut_urls["landscape"]
-    for attempt, delay in enumerate((*_RETRY_DELAYS, None)):
-        # Retry on conflicts (another run updated the manifest meanwhile) and
-        # transient errors. A 5xx PUT may still have committed, so skip the
-        # insert if this episode is already there.
-        try:
-            manifest, sha = _get_manifest()
-            if any(e.get("video_url") == video_url for e in manifest["episodes"]):
-                print("[Manifest] Entry already present")
-                break
-            # max+1, not count+1: episodes can be removed from the manifest
-            n = max((e.get("episode_number", 0) for e in manifest["episodes"]
-                     if e.get("series_title") == series_title), default=0) + 1
-            manifest["episodes"].insert(0, dict(entry, episode_number=n, series_length=n))
-            _put_manifest(manifest, title, sha)
-            break
-        except Exception as exc:
-            conflict = isinstance(exc, urllib.error.HTTPError) and exc.code in (409, 422)
-            if delay is None or not (conflict or _retryable(exc)):
-                raise
-            print(f"[Manifest] {exc}, retrying in {delay}s...")
-            time.sleep(delay)
+    _add_to_manifest(entry, series_title, title, video_url)
 
     # The episode is live (release + manifest) at this point, so a social
     # posting problem is a warning, not a failed run — unless every channel
@@ -567,7 +619,9 @@ def publish(video_path: str, title: str, language: str = "en",
 
 if __name__ == "__main__":
     video = sys.argv[1]
-    if len(sys.argv) > 3 and sys.argv[2] == "--meta":
+    if len(sys.argv) > 3 and sys.argv[2] == "--photo":
+        print("PUBLISHED:", publish_photo(video, json.loads(pathlib.Path(sys.argv[3]).read_text(encoding="utf-8"))))
+    elif len(sys.argv) > 3 and sys.argv[2] == "--meta":
         m = json.loads(pathlib.Path(sys.argv[3]).read_text(encoding="utf-8"))
         print("PUBLISHED:", publish(video, m["title"], "en", m.get("learning_objective", ""),
                                     m.get("series_title", SERIES_TITLE), m.get("narrator", "Bini"),

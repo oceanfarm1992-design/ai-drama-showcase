@@ -1,0 +1,59 @@
+name: Bini's Ocean Photo (daily)
+
+on:
+  schedule:
+    # Mid-afternoon UTC, apart from the daily short (~02:15) so the two
+    # don't queue behind each other. Off the hour: :00 crons drop most often.
+    - cron: '20 13 * * *'
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: 'Optional subject, e.g. "octopus" (must be in bini_photo.SUBJECTS)'
+        required: false
+        default: ''
+
+# Lets the automatic GITHUB_TOKEN create releases and commit the manifest.
+permissions:
+  contents: write
+
+# Same group as the videos: everything commits manifest.json, so runs queue.
+concurrency:
+  group: real-ocean-publish
+  cancel-in-progress: false
+
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install Python deps
+        run: pip install --quiet Pillow==9.5.0 certifi==2026.7.22
+
+      - name: Make the photo (Replicate FLUX + picture check)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+        run: python bini_photo.py photo.jpg "${{ github.event.inputs.subject }}"
+
+      - name: Publish (GitHub Release + manifest + Facebook/TikTok via Buffer)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          cat photo_meta.json
+          python seabini_publish.py photo.jpg --photo photo_meta.json
+
+      - name: Keep the photo as a workflow artifact (backup)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: bini-ocean-photo
+          path: photo.jpg
+          if-no-files-found: ignore
+          retention-days: 7

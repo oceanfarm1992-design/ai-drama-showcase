@@ -16,3 +16,5 @@ seabini_build/
 seabini_assets/music/*.wav
 manifest.json
 episode_meta.json
+photo_meta.json
+photo.jpg
