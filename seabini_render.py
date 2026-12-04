@@ -34,11 +34,11 @@ VMAP = {"A": "closed", "X": "closed", "B": "mid", "G": "mid", "H": "mid", "C": "
 # push it toward a baby/funny character read (user-approved anchor: bini at
 # pitch=1.35, post_speed=0.85 — others scaled proportionally from the old table).
 CHARACTERS = {
-    "bini": dict(base="bini_base.png", cx=180, cy=284, lip=(222, 106, 114), dark=(58, 16, 24), tongue=(239, 130, 140), ms=1.0, erase_mult=1.0, face_pt=(180, 262), eyes=((125, 232, 28, 27), (247, 230, 26, 29)), blink_ready=True, look_ready=True, pitch=1.28, speed=0.86, kokoro_voice="af_heart", kokoro_speed=1.0, kokoro_pitch=1.35, kokoro_post_speed=0.85),
-    "tula": dict(base="tula_base.png", cx=216, cy=303, lip=(120, 140, 70), dark=(58, 18, 20), tongue=(185, 70, 68), ms=1.2, erase_mult=1.15, face_pt=(216, 282), eyes=((137, 202, 43, 45), (296, 203, 39, 44)), blink_ready=True, look_ready=True, pitch=1.05, speed=0.82, kokoro_voice="af_bella", kokoro_speed=1.0, kokoro_pitch=1.11, kokoro_post_speed=0.81),
-    "ollo": dict(base="ollo_base.png", cx=275, cy=262, lip=(133, 81, 189), dark=(50, 12, 22), tongue=(150, 55, 60), ms=1.15, erase_mult=1.15, face_pt=(275, 240), eyes=((197, 168, 40, 45), (348, 165, 34, 46)), blink_ready=True, look_ready=True, pitch=1.15, speed=0.95, kokoro_voice="bf_emma", kokoro_speed=1.0, kokoro_pitch=1.21, kokoro_post_speed=0.94),
-    "dodo": dict(base="dodo_base.png", cx=188, cy=235, lip=(110, 170, 200), dark=(55, 24, 28), tongue=(160, 65, 68), ms=1.4, erase_mult=1.7, face_pt=(188, 180), eyes=((100, 138, 30, 40), (268, 139, 31, 41)), blink_ready=True, look_ready=True, pitch=1.20, speed=1.04, kokoro_voice="am_fenrir", kokoro_speed=1.0, kokoro_pitch=1.27, kokoro_post_speed=1.03),
-    "pipi": dict(base="pipi_base.png", cx=165, cy=266, lip=(234, 159, 66), dark=(60, 26, 32), tongue=(170, 68, 72), ms=0.9, erase_mult=1.15, face_pt=(165, 240), eyes=((96, 197, 39, 41), (246, 197, 41, 41)), blink_ready=True, look_ready=True, pitch=1.35, speed=0.92, kokoro_voice="af_nicole", kokoro_speed=1.0, kokoro_pitch=1.42, kokoro_post_speed=0.91),
+    "bini": dict(base="3d/bini/closed.png", sprites="3d/bini", cx=180, cy=284, lip=(222, 106, 114), dark=(58, 16, 24), tongue=(239, 130, 140), ms=1.0, erase_mult=1.0, face_pt=(180, 262), eyes=((125, 232, 28, 27), (247, 230, 26, 29)), blink_ready=True, look_ready=False, pitch=1.28, speed=0.86, kokoro_voice="af_heart", kokoro_speed=1.0, kokoro_pitch=1.35, kokoro_post_speed=0.85),
+    "tula": dict(base="3d/tula/closed.png", sprites="3d/tula", cx=216, cy=303, lip=(120, 140, 70), dark=(58, 18, 20), tongue=(185, 70, 68), ms=1.2, erase_mult=1.15, face_pt=(216, 282), eyes=((137, 202, 43, 45), (296, 203, 39, 44)), blink_ready=True, look_ready=False, pitch=1.05, speed=0.82, kokoro_voice="af_bella", kokoro_speed=1.0, kokoro_pitch=1.11, kokoro_post_speed=0.81),
+    "ollo": dict(base="3d/ollo/closed.png", sprites="3d/ollo", cx=275, cy=262, lip=(133, 81, 189), dark=(50, 12, 22), tongue=(150, 55, 60), ms=1.15, erase_mult=1.15, face_pt=(275, 240), eyes=((197, 168, 40, 45), (348, 165, 34, 46)), blink_ready=True, look_ready=False, pitch=1.15, speed=0.95, kokoro_voice="bf_emma", kokoro_speed=1.0, kokoro_pitch=1.21, kokoro_post_speed=0.94),
+    "dodo": dict(base="3d/dodo/closed.png", sprites="3d/dodo", cx=188, cy=235, lip=(110, 170, 200), dark=(55, 24, 28), tongue=(160, 65, 68), ms=1.4, erase_mult=1.7, face_pt=(188, 180), eyes=((100, 138, 30, 40), (268, 139, 31, 41)), blink_ready=True, look_ready=False, pitch=1.20, speed=1.04, kokoro_voice="am_fenrir", kokoro_speed=1.0, kokoro_pitch=1.27, kokoro_post_speed=1.03),
+    "pipi": dict(base="3d/pipi/closed.png", sprites="3d/pipi", cx=165, cy=266, lip=(234, 159, 66), dark=(60, 26, 32), tongue=(170, 68, 72), ms=0.9, erase_mult=1.15, face_pt=(165, 240), eyes=((96, 197, 39, 41), (246, 197, 41, 41)), blink_ready=True, look_ready=False, pitch=1.35, speed=0.92, kokoro_voice="af_nicole", kokoro_speed=1.0, kokoro_pitch=1.42, kokoro_post_speed=0.91),
 }
 VOICE_ID = "MF3mGyEYCl7XYWbV9V6O"  # ElevenLabs "Elli"; pitch/speed per character above
 LOC_BG = {"rainbow reef": "reef.png", "seagrass garden": "seagrass.png", "shell beach": "starfish.png",
@@ -185,7 +185,18 @@ def _cues(clean_wav, dur):
         else: out.append(dict(c))
     return out
 
+_SPRITE_SHAPES = ("closed", "mid", "wide", "round")
+
+
+def _sprite(ch, name, size):
+    return Image.open(str(ASSET / "characters" / ch["sprites"] / f"{name}.png")).convert("RGBA").resize(size, Image.LANCZOS)
+
+
 def _build_heads(base, ch):
+    # 3D presenters: each mouth shape is its own pre-rendered picture of the
+    # whole character (only the mouth differs), so nothing is drawn on top.
+    if ch.get("sprites"):
+        return {shape: _sprite(ch, shape, base.size) for shape in _SPRITE_SHAPES}
     cx, cy, ms = ch["cx"], ch["cy"], ch["ms"]
     lip, dark, tongue = ch["lip"], ch["dark"], ch["tongue"]
     em = ms * ch.get("erase_mult", 1.0)
@@ -235,7 +246,22 @@ def _skin_around(h, cx, cy, rx, ry):
         return h.getpixel((cx, cy))[:3]
     return tuple(sorted(p[i] for p in pts)[len(pts) // 2] for i in range(3))
 
+_BLINK_EYES = {}
+
+
 def _blink_frame(head, ch):
+    if ch.get("sprites"):
+        # 3D presenters: lay the closed-eyes overlay over whichever mouth is showing.
+        key = (ch["sprites"], head.size)
+        if key not in _BLINK_EYES:
+            _BLINK_EYES[key] = _sprite(ch, "blink_eyes", head.size)
+        h = head.copy()
+        h.alpha_composite(_BLINK_EYES[key])
+        return h
+    return _blink_frame_2d(head, ch)
+
+
+def _blink_frame_2d(head, ch):
     """Returns a copy of an already mouth-composited head with both eyes
     replaced by a closed-eyelid curve. Each eye's calibrated ellipse
     (`eyes`: (cx, cy, rx, ry) in TH-scaled space) is painted over with the
