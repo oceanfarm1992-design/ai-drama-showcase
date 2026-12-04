@@ -96,7 +96,10 @@ def _write(parts, audio, out_path):
 def build_week(out_path):
     photos = list(reversed(_week_photos()))  # oldest first: the week in order
     if len(photos) < _MIN_PHOTOS:
-        raise SystemExit(f"Only {len(photos)} photo(s) this week — need {_MIN_PHOTOS} for a video.")
+        # Not an error (e.g. the first week of photos): skip quietly; the
+        # workflow only publishes when a video was written.
+        print(f"Only {len(photos)} photo(s) this week — need {_MIN_PHOTOS} for a video; skipping.")
+        return None
     print(f"WEEK: {', '.join(p['creature'] for p in photos)}")
 
     parts, audio, seconds, shown = [], [], 0.0, []

@@ -72,6 +72,7 @@ jobs:
         run: python bini_photo_week.py week.mp4
 
       - name: Publish (GitHub Release + manifest + YouTube/TikTok/Facebook via Buffer)
+        if: hashFiles('week.mp4') != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
