@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Turtles: The Ocean's Gentle Gliders",
+      "narrator": "Bini",
+      "creature": "sea turtle",
+      "language": "en",
+      "learning_objective": "Look at that sea turtle! It glides so smoothly through the water. Sea turtles love to munch on seagrass!",
+      "search_hook": "how do sea turtles move through water",
+      "footage_ids": [
+        "pexels:35615956",
+        "pexels:37981490",
+        "pexels:39516124",
+        "pixabay:276791"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261204-172904/episode.mp4",
+      "published_at": "2026-12-04T17:29:06.723975Z",
+      "episode_number": 238,
+      "series_length": 238
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "The Colorful Lionfish",
       "creature": "lionfish",
