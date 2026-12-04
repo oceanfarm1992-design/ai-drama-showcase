@@ -8,7 +8,8 @@ creature with a simple fun fact, posted to Facebook and TikTok.
      body parts, no text/logos/watermarks, nothing scary. Up to 3 tries.
 
 Brand names never go in the prompt: "National Geographic photo" made the
-model paint fake NatGeo logos onto the image in testing.
+model paint fake NatGeo logos onto the image in testing. Our own SEABiNi
+logo is stamped on afterwards, once the picture has passed the check.
 
 Run: python bini_photo.py photo.jpg   (writes photo_meta.json)
 """
@@ -32,6 +33,9 @@ _MODEL = "black-forest-labs/flux-1.1-pro"
 _UA = "seabini-pipeline/1.0"
 _ATTEMPTS = 3
 _RECENT = 30  # no subject repeats within a month
+_LOGO = pathlib.Path(__file__).with_name("seabini_assets") / "brand" / "seabini_logo.png"
+_LOGO_WIDTH = 0.30   # share of the picture's width
+_LOGO_MARGIN = 0.03
 _STYLE = ("Professional underwater wildlife photograph, sharp focus on the animal, vivid natural "
           "colors, natural light, shallow depth of field. Clean image with no text, no letters, "
           "no logo, no watermark, no border.")
@@ -170,6 +174,19 @@ def _check(jpg, subject):
     return True, ""
 
 
+def _brand(jpg):
+    """Stamp the SEABiNi logo in the top-left corner: clear of TikTok's
+    caption (bottom-left) and buttons (right side)."""
+    img = Image.open(io.BytesIO(jpg)).convert("RGBA")
+    logo = Image.open(_LOGO).convert("RGBA")
+    w = int(img.width * _LOGO_WIDTH)
+    logo = logo.resize((w, int(logo.height * w / logo.width)), Image.LANCZOS)
+    m = int(img.width * _LOGO_MARGIN)
+    img.alpha_composite(logo, (m, m))
+    buf = io.BytesIO(); img.convert("RGB").save(buf, "JPEG", quality=92)
+    return buf.getvalue()
+
+
 def make_photo(out_path, subject=None):
     if subject and subject not in SUBJECTS:
         raise SystemExit(f"Unknown subject '{subject}'. Choose one of: {', '.join(SUBJECTS)}")
@@ -185,6 +202,7 @@ def make_photo(out_path, subject=None):
             continue
         ok, why = _check(jpg, subject)
         if ok:
+            jpg = _brand(jpg)  # after the check, which rejects any text in the picture
             pathlib.Path(out_path).write_bytes(jpg)
             print(f"  attempt {attempt}: passed the check -> {out_path} ({len(jpg)} bytes)")
             break
