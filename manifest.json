@@ -2,6 +2,24 @@
   "episodes": [
     {
       "series_title": "Bini's Real Ocean",
+      "title": "Seagulls: The Masterful Fishers",
+      "narrator": "Ollo",
+      "creature": "seagull",
+      "language": "en",
+      "learning_objective": "Look at that seagull! It's standing near the water, ready for an adventure. Seagulls are clever hunters and can dive to catch fish!",
+      "search_hook": "how do seagulls catch fish",
+      "footage_ids": [
+        "pexels:16162577",
+        "pixabay:23823",
+        "pixabay:49948"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261205-104441/episode.mp4",
+      "published_at": "2026-12-05T10:44:43.637836Z",
+      "episode_number": 239,
+      "series_length": 239
+    },
+    {
+      "series_title": "Bini's Real Ocean",
       "title": "Sea Turtles: The Ocean's Gentle Gliders",
       "narrator": "Bini",
       "creature": "sea turtle",
