@@ -1,6 +1,104 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Discovery",
+      "title": "Bini's Ocean Discovery: From Rocky Shore to Coral Reef",
+      "narrator": "Bini & friends",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Hello little explorers! I'm Bini the seahorse. Today, we're going on a fun adventure to visit the rocky shore and the beautiful coral reef. Look closely and see all the amazing things we find in these wonderful homes of the sea!",
+      "search_hook": "what fish live in a coral reef",
+      "footage_ids": [
+        "pexels:11702999",
+        "pexels:11721679",
+        "pexels:15131044",
+        "pexels:16061719",
+        "pexels:16473202",
+        "pexels:17801322",
+        "pexels:18900261",
+        "pexels:1918465",
+        "pexels:2556428",
+        "pexels:31104515",
+        "pexels:31637047",
+        "pexels:31795053",
+        "pexels:32199812",
+        "pexels:32983218",
+        "pexels:33896769",
+        "pexels:34139463",
+        "pexels:34139469",
+        "pexels:34494120",
+        "pexels:35154808",
+        "pexels:35254735",
+        "pexels:35396286",
+        "pexels:35545280",
+        "pexels:38620897",
+        "pexels:38743502",
+        "pexels:38865253",
+        "pexels:38872518",
+        "pexels:38897751",
+        "pexels:39178282",
+        "pexels:41424551",
+        "pexels:4158195",
+        "pexels:4323703",
+        "pexels:5548081",
+        "pexels:5548083",
+        "pexels:5548247",
+        "pexels:5607746",
+        "pexels:7461713",
+        "pexels:8822981",
+        "pexels:8823140",
+        "pexels:8823188",
+        "pixabay:136349",
+        "pixabay:21175",
+        "pixabay:261209",
+        "pixabay:3012",
+        "pixabay:304140",
+        "pixabay:330473"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261205-143951/discovery.mp4",
+      "published_at": "2026-12-05T14:40:00.205856Z",
+      "habitats": [
+        "Rocky Shore",
+        "Seagrass Meadow",
+        "Coral Reef",
+        "Shipwreck Reef",
+        "Seaweed Forest"
+      ],
+      "chapters": [
+        [
+          "0:00",
+          "Welcome"
+        ],
+        [
+          "0:17",
+          "Rocky Shore"
+        ],
+        [
+          "2:14",
+          "Seagrass Meadow"
+        ],
+        [
+          "4:04",
+          "Coral Reef"
+        ],
+        [
+          "5:45",
+          "Shipwreck Reef"
+        ],
+        [
+          "7:30",
+          "Seaweed Forest"
+        ],
+        [
+          "9:44",
+          "Goodbye"
+        ]
+      ],
+      "video_url_wide": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261205-143951/discovery_wide.mp4",
+      "episode_number": 4,
+      "series_length": 4
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Seagulls: The Masterful Fishers",
       "narrator": "Ollo",
