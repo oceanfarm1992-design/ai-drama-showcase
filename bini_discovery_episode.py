@@ -24,9 +24,11 @@ import bini_discovery_script as bds
 
 SERIES_TITLE = "Bini's Ocean Discovery"
 _MANIFEST_URL = "https://raw.githubusercontent.com/oceanfarm1992-design/ai-drama-showcase/master/manifest.json"
-# TikTok's posting API caps most accounts at 10 minutes, so aim for ~9:15
-# and never plan past ~9:50, even though Facebook would take longer.
-_MIN_SEC, _TARGET_SEC, _MAX_SEC = 480.0, 555.0, 590.0
+# TikTok's posting API caps most accounts at 10 minutes. The outro estimate
+# can run short (2026-12-05 ended past 10:00 with a 9:50 cap), so aim for
+# ~8:45 and never plan past ~9:30; _TIKTOK_MAX_SEC is checked on the result.
+_MIN_SEC, _TARGET_SEC, _MAX_SEC = 480.0, 525.0, 570.0
+_TIKTOK_MAX_SEC = 598.0
 _PLANNED_CHAPTERS = 8         # ~1:45 each; the run stops at ~9:15, so spares cover skipped habitats
 _MIN_CHAPTER_SEGMENTS = 3     # fewer verified clips than this: skip the habitat
 _MIN_HABITATS = 3             # fewer habitats than this: not a real journey, do not publish
@@ -272,14 +274,18 @@ def build_discovery(out_path, forced_habitats=None):
     wide_out = str(pathlib.Path(out_path).with_name(pathlib.Path(out_path).stem + "_wide.mp4"))
     tl.write({"portrait": out_path, "landscape": wide_out})
     print(f"wrote {out_path} + {wide_out} ({_fmt(tl.seconds)}, {len(shown)} habitats)")
+    platform_cut = dict(_PLATFORM_CUT)
+    if tl.seconds > _TIKTOK_MAX_SEC:
+        print(f"::warning::{_fmt(tl.seconds)} is over TikTok's 10-minute limit; skipping TikTok")
+        platform_cut.pop("tiktok")
 
     meta = {"title": frame["title"], "series_title": SERIES_TITLE, "character": "bini",
             "narrator": "Bini & friends", "search_hook": hook, "creature": "",
             "habitats": shown, "chapters": [[_fmt(t), name] for t, name in chapters],
             "footage_ids": sorted(used - hard), "learning_objective": frame["intro"],
-            "platforms": list(_PLATFORM_CUT), "facebook_type": "post",
+            "platforms": list(platform_cut), "facebook_type": "post",
             "extra_videos": {"landscape": pathlib.Path(wide_out).name},
-            "platform_video": _PLATFORM_CUT}
+            "platform_video": platform_cut}
     pathlib.Path("episode_meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     return out_path
 
