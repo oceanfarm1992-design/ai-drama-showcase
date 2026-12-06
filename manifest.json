@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Floating with Joy",
+      "creature": "sea otter",
+      "learning_objective": "Sea otters have thick fur that keeps them warm in cold water. They often use tools to open shellfish.",
+      "question": "Can you wave to the happy sea otter?",
+      "scene": "A fluffy sea otter floats on its back in calm, clear water, holding its paws together under the warm sun, creating a joyful, gentle atmosphere.",
+      "alt_text": "A sea otter floating on its back in the water, holding its paws together in a peaceful setting.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261206-211725/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-06T21:17:28.423013Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261206-211725/photo_raw.jpg",
+      "episode_number": 2,
+      "series_length": 2
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Manta Rays: Filter Feeding Friends",
       "narrator": "Dodo",
