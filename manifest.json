@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Tropical Fish: Bright Colors of the Reef",
+      "narrator": "Pipi",
+      "creature": "tropical fish",
+      "language": "en",
+      "learning_objective": "Look at the tropical fish! They swim so gracefully through the coral. Tropical fish are known for their vibrant colors that help them stand out in their homes.",
+      "search_hook": "what makes tropical fish so colorful",
+      "footage_ids": [
+        "pexels:35648010",
+        "pexels:37929971",
+        "pixabay:10801",
+        "pixabay:219681"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261207-113316/episode.mp4",
+      "published_at": "2026-12-07T11:33:20.391657Z",
+      "episode_number": 241,
+      "series_length": 241
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Floating with Joy",
       "creature": "sea otter",
