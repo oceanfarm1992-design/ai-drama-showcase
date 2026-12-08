@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Playful Sea Lion Fun!",
+      "creature": "sea lion",
+      "learning_objective": "Sea lions are great swimmers and can hold their breath for up to 20 minutes underwater. They love to play and jump out of the water!",
+      "question": "Can you pretend to swim like the sea lion?",
+      "scene": "A playful sea lion swims upside down in clear blue water, near a rocky reef filled with colorful corals, under bright sunlight that makes the water sparkle, creating a joyful and gentle atmosphere.",
+      "alt_text": "A playful sea lion swims upside down in clear water near a rocky reef.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261208-025919/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-08T02:59:22.484072Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261208-025919/photo_raw.jpg",
+      "episode_number": 3,
+      "series_length": 3
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Tropical Fish: Bright Colors of the Reef",
       "narrator": "Pipi",
