@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Otters: The Clever Tool Users",
+      "narrator": "Bini",
+      "creature": "sea otter",
+      "language": "en",
+      "learning_objective": "Look at that sea otter swimming in the water! Sea otters are known for using rocks as tools to crack open shells!",
+      "search_hook": "how do sea otters use tools",
+      "footage_ids": [
+        "pexels:31719308",
+        "pexels:34213433",
+        "pixabay:327054"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261208-131440/episode.mp4",
+      "published_at": "2026-12-08T13:14:43.633075Z",
+      "episode_number": 242,
+      "series_length": 242
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Playful Sea Lion Fun!",
       "creature": "sea lion",
