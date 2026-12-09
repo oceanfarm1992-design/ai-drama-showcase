@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Pelican: The Perfect Glide",
+      "narrator": "Tula",
+      "creature": "pelican",
+      "language": "en",
+      "learning_objective": "Look at that pelican swimming in the ocean! Sea turtles love to munch on seagrass!",
+      "search_hook": "how do pelicans glide gracefully in the air",
+      "footage_ids": [
+        "pixabay:207787",
+        "pixabay:260650",
+        "pixabay:28165"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261209-145114/episode.mp4",
+      "published_at": "2026-12-09T14:51:16.879665Z",
+      "episode_number": 243,
+      "series_length": 243
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Gentle Giant of the Sea",
       "creature": "whale shark",
