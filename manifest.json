@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Gentle Giant of the Sea",
+      "creature": "whale shark",
+      "learning_objective": "Whale sharks are the largest fish in the ocean. They love to eat tiny creatures called plankton.",
+      "question": "How many spots can you see on the whale shark?",
+      "scene": "A gentle whale shark with beautiful white spots gracefully swimming near the sparkling surface of the ocean, surrounded by little fish, under soft sunlight creating a calm and cheerful mood.",
+      "alt_text": "A large whale shark with white spots swimming peacefully near the ocean surface, accompanied by small fish.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261209-000659/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-09T00:07:02.584939Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261209-000659/photo_raw.jpg",
+      "episode_number": 4,
+      "series_length": 4
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Otters: The Clever Tool Users",
       "narrator": "Bini",
