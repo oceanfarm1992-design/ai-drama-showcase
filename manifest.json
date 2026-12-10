@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Whale Shark: Amazing Swimmers of the Deep",
+      "narrator": "Ollo",
+      "creature": "whale shark",
+      "language": "en",
+      "learning_objective": "Look at that big whale shark! It swims peacefully among its fishy friends in the ocean. Whale sharks are known for their graceful swimming style!",
+      "search_hook": "how do whale sharks swim gracefully",
+      "footage_ids": [
+        "pexels:13841191",
+        "pexels:41452939",
+        "pixabay:161954"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261210-164916/episode.mp4",
+      "published_at": "2026-12-10T16:49:19.450334Z",
+      "episode_number": 244,
+      "series_length": 244
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Magical Mangrove Underwater",
       "creature": "mangrove",
