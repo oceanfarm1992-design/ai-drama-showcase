@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Magical Mangrove Underwater",
+      "creature": "mangrove",
+      "learning_objective": "Mangrove trees grow in coastal areas and help protect shorelines. They provide homes for many fish and other sea animals.",
+      "question": "Can you spot all the little silver fish swimming between the roots?",
+      "scene": "Underwater view of a mangrove tree's roots stretching down into clear, shallow water, with playful small silver fish darting between the roots, brightly lit by the sun, creating a calm and gentle atmosphere.",
+      "alt_text": "A clear view of mangrove tree roots underwater with small silver fish swimming among them.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261210-041029/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-10T04:10:32.646082Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261210-041029/photo_raw.jpg",
+      "episode_number": 5,
+      "series_length": 5
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Pelican: The Perfect Glide",
       "narrator": "Tula",
