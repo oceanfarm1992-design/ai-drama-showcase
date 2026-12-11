@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Turtle in the Seagrass",
+      "creature": "seagrass meadow",
+      "learning_objective": "Sea turtles eat seagrass to stay healthy and help keep the ocean clean. They are great swimmers!",
+      "question": "Can you spot the turtle's shell shining in the sunlight?",
+      "scene": "A gentle sea turtle is happily munching on green seagrass in the clear, shallow waters of a sunlit ocean meadow, surrounded by dancing sunlight and colorful fish.",
+      "alt_text": "A sea turtle grazes peacefully on green seagrass in a clear, sunlit ocean meadow.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261211-063727/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-11T06:37:31.421830Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261211-063727/photo_raw.jpg",
+      "episode_number": 6,
+      "series_length": 6
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Whale Shark: Amazing Swimmers of the Deep",
       "narrator": "Ollo",
