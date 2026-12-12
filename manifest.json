@@ -1,6 +1,23 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Starfish: The Ocean's Hungry Eaters",
+      "narrator": "Pipi",
+      "creature": "starfish",
+      "language": "en",
+      "learning_objective": "Look at this starfish! It's resting on the beach near the ocean waves. Starfish have strong arms that help them hold onto their food!",
+      "search_hook": "how do starfish eat their food",
+      "footage_ids": [
+        "pixabay:189930",
+        "pixabay:350693"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261212-165941/episode.mp4",
+      "published_at": "2026-12-12T16:59:43.794844Z",
+      "episode_number": 246,
+      "series_length": 246
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Happy Harbor Seal",
       "creature": "seal",
