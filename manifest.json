@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Happy Harbor Seal",
+      "creature": "seal",
+      "learning_objective": "Harbor seals love to swim and can hold their breath for up to 20 minutes! They often play near rocky shores.",
+      "question": "Can you wiggle like a seal?",
+      "scene": "A curious harbor seal swims underwater, gazing at the camera with playful eyes, surrounded by swaying kelp in a bright, sunny sea.",
+      "alt_text": "A harbor seal looks at the camera while swimming underwater, with kelp gently moving in the background.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261212-063416/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-12T06:34:19.357585Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261212-063416/photo_raw.jpg",
+      "episode_number": 7,
+      "series_length": 7
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Hermit Crab: The Home Seekers",
       "narrator": "Dodo",
