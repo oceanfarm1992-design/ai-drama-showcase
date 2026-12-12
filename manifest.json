@@ -1,6 +1,106 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Discovery",
+      "title": "Bini's Ocean Discovery: From Sandy Beach to Shipwreck Reef",
+      "narrator": "Bini & friends",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Hello, little explorers! I'm Bini the seahorse, and today we have a super fun adventure. We'll visit some amazing sea habitats like the sandy beach and the shipwreck reef. Let's look closely and discover the wonderful creatures that live there!",
+      "search_hook": "what animals live in a shipwreck reef",
+      "footage_ids": [
+        "pexels:10562618",
+        "pexels:11292782",
+        "pexels:1526909",
+        "pexels:19316040",
+        "pexels:20567454",
+        "pexels:29027780",
+        "pexels:29960398",
+        "pexels:30110895",
+        "pexels:30510683",
+        "pexels:34008134",
+        "pexels:34253151",
+        "pexels:34319218",
+        "pexels:34436224",
+        "pexels:34687406",
+        "pexels:34712624",
+        "pexels:34755763",
+        "pexels:34763854",
+        "pexels:34781275",
+        "pexels:35531087",
+        "pexels:38364486",
+        "pexels:38651112",
+        "pexels:38849531",
+        "pexels:39056887",
+        "pexels:40301732",
+        "pexels:5548299",
+        "pexels:7874989",
+        "pexels:8823196",
+        "pexels:8906187",
+        "pixabay:116641",
+        "pixabay:136354",
+        "pixabay:137316",
+        "pixabay:152058",
+        "pixabay:152510",
+        "pixabay:1757",
+        "pixabay:184840",
+        "pixabay:216270",
+        "pixabay:251963",
+        "pixabay:265143",
+        "pixabay:51296",
+        "pixabay:55591",
+        "pixabay:749",
+        "pixabay:76037"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261212-210533/discovery.mp4",
+      "published_at": "2026-12-12T21:05:46.617595Z",
+      "habitats": [
+        "Sandy Beach",
+        "Mangrove Forest",
+        "Lagoon",
+        "Shipwreck Reef",
+        "Seaweed Forest",
+        "Open Ocean"
+      ],
+      "chapters": [
+        [
+          "0:00",
+          "Welcome"
+        ],
+        [
+          "0:17",
+          "Sandy Beach"
+        ],
+        [
+          "1:59",
+          "Mangrove Forest"
+        ],
+        [
+          "2:46",
+          "Lagoon"
+        ],
+        [
+          "3:29",
+          "Shipwreck Reef"
+        ],
+        [
+          "5:59",
+          "Seaweed Forest"
+        ],
+        [
+          "7:46",
+          "Open Ocean"
+        ],
+        [
+          "9:22",
+          "Goodbye"
+        ]
+      ],
+      "video_url_wide": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261212-210533/discovery_wide.mp4",
+      "episode_number": 5,
+      "series_length": 5
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Starfish: The Ocean's Hungry Eaters",
       "narrator": "Pipi",
