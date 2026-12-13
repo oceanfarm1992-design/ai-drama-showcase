@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Hermit Crab's Cozy Home",
+      "creature": "hermit crab",
+      "learning_objective": "Hermit crabs often find and move into new shells as they grow. They are not true crabs and need shells for protection.",
+      "question": "Can you spot the hermit crab's tiny eyes peeking out?",
+      "scene": "A small hermit crab is peeking out of a beautiful spiral shell while resting on soft white sand underwater, with gentle sunlight filtering through the clear blue ocean, creating a calm and happy mood.",
+      "alt_text": "A hermit crab is seen peeking from a spiral shell on white sand at the bottom of the ocean, with sunlight shining through the water.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261213-051431/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-13T05:14:34.628866Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261213-051431/photo_raw.jpg",
+      "episode_number": 8,
+      "series_length": 8
+    },
+    {
       "series_title": "Bini's Ocean Discovery",
       "title": "Bini's Ocean Discovery: From Sandy Beach to Shipwreck Reef",
       "narrator": "Bini & friends",
