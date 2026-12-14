@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Stingray: The Sneaky Burrowers",
+      "narrator": "Tula",
+      "creature": "stingray",
+      "language": "en",
+      "learning_objective": "Look at that graceful stingray swimming near the sunken ship! Stingrays are great at hiding in the sand to stay safe from other animals.",
+      "search_hook": "how do stingrays hide in the sand",
+      "footage_ids": [
+        "pexels:33994502",
+        "pexels:37906974",
+        "pixabay:156152",
+        "pixabay:16165"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261214-172017/episode.mp4",
+      "published_at": "2026-12-14T17:20:19.788362Z",
+      "episode_number": 248,
+      "series_length": 248
+    },
+    {
       "series_title": "Bini's Ocean Photos of the Week",
       "title": "Ocean Photos of the Week: Sea Lion, Whale Shark & More",
       "narrator": "Bini",
