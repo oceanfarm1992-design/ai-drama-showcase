@@ -1,6 +1,20 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photos of the Week",
+      "title": "Ocean Photos of the Week: Sea Lion, Whale Shark & More",
+      "narrator": "Bini",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Sea lions are great swimmers and can hold their breath for up to 20 minutes underwater. They love to play and jump out of the water!",
+      "search_hook": "sea animals for kids",
+      "footage_ids": [],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261214-060304/week.mp4",
+      "published_at": "2026-12-14T06:03:06.969429Z",
+      "episode_number": 1,
+      "series_length": 1
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Sea Anemone and Starfish",
       "creature": "sea anemone",
