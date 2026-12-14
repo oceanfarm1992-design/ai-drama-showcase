@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Sea Anemone and Starfish",
+      "creature": "sea anemone",
+      "learning_objective": "Sea anemones are colorful and can move slowly along the ocean floor. They often share their home with little fish!",
+      "question": "Can you count the colorful tentacles waving in the water?",
+      "scene": "A large sea anemone with long, flowing tentacles gracefully swaying in the gentle ocean currents, perched on a rocky surface, with a small orange starfish resting nearby in a bright and cheerful underwater world.",
+      "alt_text": "A large sea anemone with flowing tentacles and a small orange starfish on a rock in a sunny underwater scene.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261214-042516/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-14T04:25:20.422427Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261214-042516/photo_raw.jpg",
+      "episode_number": 9,
+      "series_length": 9
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Slugs: Nature's Colorful Creatures",
       "narrator": "Bini",
