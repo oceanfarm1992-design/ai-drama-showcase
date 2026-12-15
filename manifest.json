@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Dolphins: The Curious Explorers",
+      "narrator": "Ollo",
+      "creature": "dolphin",
+      "language": "en",
+      "learning_objective": "Look at the dolphins! They love to swim together in the ocean water. Dolphins love to play together!",
+      "search_hook": "what do dolphins do for fun",
+      "footage_ids": [
+        "pexels:26843009",
+        "pexels:40720036",
+        "pixabay:342166",
+        "pixabay:372240"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261215-213712/episode.mp4",
+      "published_at": "2026-12-15T21:37:14.975409Z",
+      "episode_number": 249,
+      "series_length": 249
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "The Graceful Manta Ray",
       "creature": "manta ray",
