@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "The Graceful Manta Ray",
+      "creature": "manta ray",
+      "learning_objective": "Manta rays are known for their beautiful, flat bodies and can grow as wide as 23 feet! They are friendly animals that swim with their wings like a bird.",
+      "question": "Can you imagine how big its wings are?",
+      "scene": "A gentle manta ray glides gracefully through the clear blue water, its large wings spread wide, as sunlight filters down, creating a calm and peaceful atmosphere.",
+      "alt_text": "A manta ray swimming in clear blue water with its wings spread open, viewed from below.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261215-105025/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-15T10:50:28.822846Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261215-105025/photo_raw.jpg",
+      "episode_number": 10,
+      "series_length": 10
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Stingray: The Sneaky Burrowers",
       "narrator": "Tula",
