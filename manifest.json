@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Dolphin Dance in the Sea",
+      "creature": "dolphin",
+      "learning_objective": "Dolphins are very social animals and love to swim in groups called pods. They are known for their playful behavior and intelligence.",
+      "question": "Can you make a dolphin sound with your voice?",
+      "scene": "A playful pod of bottlenose dolphins swims gracefully together in clear blue ocean water, shimmering under the warm sunlight, creating a joyful and peaceful atmosphere.",
+      "alt_text": "A pod of bottlenose dolphins swims happily in clear blue water, surrounded by sunlight.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261216-063443/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-16T06:34:46.480019Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261216-063443/photo_raw.jpg",
+      "episode_number": 11,
+      "series_length": 11
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Dolphins: The Curious Explorers",
       "narrator": "Ollo",
