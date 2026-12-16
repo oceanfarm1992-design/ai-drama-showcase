@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Gentle Sea Turtle",
+      "creature": "sea turtle",
+      "learning_objective": "Green sea turtles are known for their friendly nature. They love to munch on sea grass in the ocean.",
+      "question": "Can you spot the colorful corals the turtle swims by?",
+      "scene": "A beautiful green sea turtle gliding gracefully over a colorful coral reef, with golden sunbeams shining down from the surface, creating a calm and joyful atmosphere.",
+      "alt_text": "A green sea turtle swimming above a vibrant coral reef with sunlight filtering through the water.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261216-214509/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-16T21:45:12.355268Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261216-214509/photo_raw.jpg",
+      "episode_number": 12,
+      "series_length": 12
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Polar Bears: Masters of the Ice",
       "narrator": "Dodo",
