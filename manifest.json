@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Polar Bears: Masters of the Ice",
+      "narrator": "Dodo",
+      "creature": "polar bear",
+      "language": "en",
+      "learning_objective": "Whoa! Look at that polar bear sitting by the water! Polar bears have thick fur to keep warm in the cold!",
+      "search_hook": "how do polar bears stay warm on ice",
+      "footage_ids": [
+        "pexels:31423509",
+        "pexels:34154607",
+        "pixabay:331922"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261216-133220/episode.mp4",
+      "published_at": "2026-12-16T13:32:23.443346Z",
+      "episode_number": 250,
+      "series_length": 250
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Dolphin Dance in the Sea",
       "creature": "dolphin",
