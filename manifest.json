@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Clownfish: Tiny Singers of the Sea",
+      "narrator": "Pipi",
+      "creature": "clownfish",
+      "language": "en",
+      "learning_objective": "Look! The clownfish is swimming among the sea anemones. Clownfish can make little sounds; they chirp and click when they talk.",
+      "search_hook": "how do clownfish make sounds",
+      "footage_ids": [
+        "pexels:29815103",
+        "pexels:35681523",
+        "pixabay:109181",
+        "pixabay:263042"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261217-082453/episode.mp4",
+      "published_at": "2026-12-17T08:24:56.759978Z",
+      "episode_number": 251,
+      "series_length": 251
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Gentle Sea Turtle",
       "creature": "sea turtle",
