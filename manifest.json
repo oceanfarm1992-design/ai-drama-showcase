@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Cuddly Cuttlefish in the Sea",
+      "creature": "cuttlefish",
+      "learning_objective": "Cuttlefish can change their color and patterns to blend in with their surroundings. They are in the same family as squids and octopuses.",
+      "question": "Can you find all the colors on its skin?",
+      "scene": "A colorful cuttlefish gently hovers above soft sand, its rippling fins creating a beautiful display, as sunlight filters down through the water, giving it a calm and cheerful feel.",
+      "alt_text": "A cuttlefish floats gracefully over sandy ocean floor, showcasing its patterned skin and delicate fins.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261217-182720/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-17T18:27:23.618571Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261217-182720/photo_raw.jpg",
+      "episode_number": 13,
+      "series_length": 13
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Clownfish: Tiny Singers of the Sea",
       "narrator": "Pipi",
