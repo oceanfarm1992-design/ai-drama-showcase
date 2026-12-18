@@ -1,6 +1,23 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Snail: Slow and Steady Movers",
+      "narrator": "Bini",
+      "creature": "sea snail",
+      "language": "en",
+      "learning_objective": "Oh, look at that sea snail resting on the rocky shore! Sea snails have special tongues to help them eat yummy algae from the rocks!",
+      "search_hook": "how do sea snails move on the ocean floor",
+      "footage_ids": [
+        "pixabay:135763",
+        "pixabay:3014"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261218-081032/episode.mp4",
+      "published_at": "2026-12-18T08:10:35.482592Z",
+      "episode_number": 252,
+      "series_length": 252
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Cuddly Cuttlefish in the Sea",
       "creature": "cuttlefish",
