@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Dancing Blue Tang in Coral",
+      "creature": "blue tang",
+      "learning_objective": "The blue tang fish is known for its vibrant blue color and is often found in coral reefs. It helps keep the reef healthy by eating algae.",
+      "question": "Can you find the blue tang hiding in the coral?",
+      "scene": "A bright blue tang fish is gracefully swimming over colorful coral in a sunny, clear ocean, with a calm and joyful atmosphere.",
+      "alt_text": "A bright blue tang fish swimming over colorful coral in a sunny ocean.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261218-180826/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-18T18:08:30.238361Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261218-180826/photo_raw.jpg",
+      "episode_number": 14,
+      "series_length": 14
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Snail: Slow and Steady Movers",
       "narrator": "Bini",
