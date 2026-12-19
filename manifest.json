@@ -1,6 +1,23 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Crabs: The Clean-Up Crew",
+      "narrator": "Tula",
+      "creature": "crab",
+      "language": "en",
+      "learning_objective": "Look at this little crab resting on the rocky shore! Crabs love to eat plants that grow in the ocean.",
+      "search_hook": "why do crabs eat dead plants and animals",
+      "footage_ids": [
+        "pixabay:70597",
+        "pixabay:86623"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261219-075620/episode.mp4",
+      "published_at": "2026-12-19T07:56:23.404430Z",
+      "episode_number": 253,
+      "series_length": 253
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Dancing Blue Tang in Coral",
       "creature": "blue tang",
