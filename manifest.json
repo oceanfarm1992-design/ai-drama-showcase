@@ -1,6 +1,103 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Discovery",
+      "title": "Bini's Ocean Discovery: From Rocky Shore to Seagrass Meadow",
+      "narrator": "Bini & friends",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Hello, little explorers! I'm Bini, your friendly seahorse. Today, we will visit some amazing ocean habitats. Let’s explore the rocky shore and then glide into the seagrass meadow. Remember to look closely at all the wonderful creatures we meet!",
+      "search_hook": "what animals live in a seagrass meadow",
+      "footage_ids": [
+        "pexels:11334971",
+        "pexels:17691336",
+        "pexels:17691339",
+        "pexels:20134071",
+        "pexels:2554522",
+        "pexels:2556515",
+        "pexels:26310139",
+        "pexels:31796028",
+        "pexels:33508480",
+        "pexels:34139429",
+        "pexels:34293582",
+        "pexels:34319165",
+        "pexels:34522899",
+        "pexels:34537920",
+        "pexels:34700758",
+        "pexels:34857419",
+        "pexels:34917980",
+        "pexels:35035337",
+        "pexels:36350936",
+        "pexels:38244814",
+        "pexels:38447300",
+        "pexels:38789917",
+        "pexels:40541152",
+        "pexels:4195131",
+        "pexels:5358852",
+        "pexels:5548030",
+        "pexels:5548297",
+        "pexels:5607744",
+        "pexels:6073478",
+        "pexels:8240231",
+        "pexels:855015",
+        "pexels:8822983",
+        "pexels:8823139",
+        "pexels:8950647",
+        "pixabay:160404",
+        "pixabay:213618",
+        "pixabay:219676",
+        "pixabay:220420",
+        "pixabay:241011",
+        "pixabay:270580",
+        "pixabay:32657",
+        "pixabay:333998",
+        "pixabay:35427",
+        "pixabay:95618"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261219-111247/discovery.mp4",
+      "published_at": "2026-12-19T11:12:59.703731Z",
+      "habitats": [
+        "Rocky Shore",
+        "Seagrass Meadow",
+        "Coral Reef",
+        "Shipwreck Reef",
+        "Seaweed Forest"
+      ],
+      "chapters": [
+        [
+          "0:00",
+          "Welcome"
+        ],
+        [
+          "0:18",
+          "Rocky Shore"
+        ],
+        [
+          "1:42",
+          "Seagrass Meadow"
+        ],
+        [
+          "3:14",
+          "Coral Reef"
+        ],
+        [
+          "5:43",
+          "Shipwreck Reef"
+        ],
+        [
+          "7:40",
+          "Seaweed Forest"
+        ],
+        [
+          "9:23",
+          "Goodbye"
+        ]
+      ],
+      "video_url_wide": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261219-111247/discovery_wide.mp4",
+      "episode_number": 6,
+      "series_length": 6
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Crabs: The Clean-Up Crew",
       "narrator": "Tula",
