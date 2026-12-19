@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Giant Clam's Coral Home",
+      "creature": "giant clam",
+      "learning_objective": "Giant clams can weigh up to 500 pounds! They help keep coral reefs healthy by providing shelter for small fish.",
+      "question": "Can you count the colors on its shell?",
+      "scene": "A giant clam with a wavy blue and green mantle rests calmly on a colorful coral reef, shimmering in the sunlight that filters through the clear ocean water, creating a peaceful and serene mood.",
+      "alt_text": "A giant clam with a blue and green mantle sits on a coral reef under bright sunlight.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261219-173903/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-19T17:39:07.576612Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261219-173903/photo_raw.jpg",
+      "episode_number": 15,
+      "series_length": 15
+    },
+    {
       "series_title": "Bini's Ocean Discovery",
       "title": "Bini's Ocean Discovery: From Rocky Shore to Seagrass Meadow",
       "narrator": "Bini & friends",
