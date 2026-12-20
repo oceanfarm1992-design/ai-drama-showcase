@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Penguins: The Diving Champions",
+      "narrator": "Ollo",
+      "creature": "penguin",
+      "language": "en",
+      "learning_objective": "Look at those penguins resting on the rocky shores! Penguins love to waddle around and dive underwater to find their food!",
+      "search_hook": "how do penguins dive underwater",
+      "footage_ids": [
+        "pexels:33748149",
+        "pexels:34197902",
+        "pexels:9116193"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261220-080430/episode.mp4",
+      "published_at": "2026-12-20T08:04:33.488031Z",
+      "episode_number": 254,
+      "series_length": 254
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Giant Clam's Coral Home",
       "creature": "giant clam",
