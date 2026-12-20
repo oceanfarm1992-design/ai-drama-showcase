@@ -1,6 +1,20 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photos of the Week",
+      "title": "Ocean Photos of the Week: Manta Ray, Dolphin & More",
+      "narrator": "Bini",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Manta rays are known for their beautiful, flat bodies and can grow as wide as 23 feet! They are friendly animals that swim with their wings like a bird.",
+      "search_hook": "sea animals for kids",
+      "footage_ids": [],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261220-194406/week.mp4",
+      "published_at": "2026-12-20T19:44:09.236918Z",
+      "episode_number": 2,
+      "series_length": 2
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Magical Mandarin Fish",
       "creature": "mandarin fish",
