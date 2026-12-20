@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Magical Mandarin Fish",
+      "creature": "mandarin fish",
+      "learning_objective": "Mandarin fish are known for their bright colors and unique patterns. They are often found in warm, tropical waters.",
+      "question": "Can you find all the colors on the mandarinfish?",
+      "scene": "A vibrant mandarinfish swims among colorful coral, showing off its beautiful swirling blue and orange patterns, illuminated by gentle sunlight filtering through the water, creating a serene underwater mood.",
+      "alt_text": "A close-up of a mandarinfish with swirling blue and orange patterns swimming near bright coral in a sunny underwater scene.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261220-174647/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-20T17:46:51.282973Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261220-174647/photo_raw.jpg",
+      "episode_number": 16,
+      "series_length": 16
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Penguins: The Diving Champions",
       "narrator": "Ollo",
