@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Seahorse in Seagrass",
+      "creature": "seahorse",
+      "learning_objective": "Seahorses can change color to blend in with their surroundings. They also use their tails to hold on to plants and corals.",
+      "question": "Can you find its curled tail?",
+      "scene": "A cheerful yellow seahorse gently holds onto a soft strand of seagrass with its curled tail, basking in the warm, dappled sunlight of a bright underwater habitat, creating a calm and happy mood.",
+      "alt_text": "A yellow seahorse seen from the side, holding seagrass with its curled tail in a bright underwater scene.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261221-214058/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-21T21:41:02.514990Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261221-214058/photo_raw.jpg",
+      "episode_number": 17,
+      "series_length": 17
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Flamingos: The Balancing Birds",
       "narrator": "Dodo",
