@@ -1,6 +1,23 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Flamingos: The Balancing Birds",
+      "narrator": "Dodo",
+      "creature": "flamingo",
+      "language": "en",
+      "learning_objective": "Look at those flamingos wading in the water! Flamingos are known for their amazing ability to stand on one leg!",
+      "search_hook": "how do flamingos stand on one leg",
+      "footage_ids": [
+        "pexels:19767770",
+        "pexels:34103110"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261221-085731/episode.mp4",
+      "published_at": "2026-12-21T08:57:34.558943Z",
+      "episode_number": 255,
+      "series_length": 255
+    },
+    {
       "series_title": "Bini's Ocean Photos of the Week",
       "title": "Ocean Photos of the Week: Manta Ray, Dolphin & More",
       "narrator": "Bini",
