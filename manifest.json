@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Whales: Giant Filters of the Sea",
+      "narrator": "Pipi",
+      "creature": "whale",
+      "language": "en",
+      "learning_objective": "Look at that big whale swimming with its friend! Whales filter feed by taking in lots of water to find tiny food like krill!",
+      "search_hook": "how do whales filter feed in the ocean",
+      "footage_ids": [
+        "pexels:6959432",
+        "pixabay:110314",
+        "pixabay:130236",
+        "pixabay:275007"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261222-085233/episode.mp4",
+      "published_at": "2026-12-22T08:52:36.597516Z",
+      "episode_number": 256,
+      "series_length": 256
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Seahorse in Seagrass",
       "creature": "seahorse",
