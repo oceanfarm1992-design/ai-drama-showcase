@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Magical Glowing Waves",
+      "creature": "glowing plankton",
+      "learning_objective": "Plankton are tiny creatures that float in the ocean and some can glow in the dark! This is called bioluminescence.",
+      "question": "Can you imagine swimming in water that lights up like magic?",
+      "scene": "A beautiful beach at night, where glowing blue bioluminescent plankton sparkles in the gentle waves, creating a magical light show under the starry sky.",
+      "alt_text": "A serene night beach scene with glowing blue plankton lighting up the waves.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261222-195548/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-22T19:55:51.939383Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261222-195548/photo_raw.jpg",
+      "episode_number": 18,
+      "series_length": 18
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Whales: Giant Filters of the Sea",
       "narrator": "Pipi",
