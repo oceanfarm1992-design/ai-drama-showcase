@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Clownfish in a Cozy Home",
+      "creature": "clownfish",
+      "learning_objective": "Clownfish have a special friendship with sea anemones. They are safe from predators when they stay close to their anemone friends.",
+      "question": "Can you see the clownfish hiding together?",
+      "scene": "Two bright orange-and-white clownfish are playfully peeking out from the soft, green tentacles of a sea anemone, surrounded by gentle waves of sunlight sparkling through the clear water, creating a warm and cheerful mood.",
+      "alt_text": "Two clownfish with orange and white stripes peek out from a green sea anemone, surrounded by bright sunlight in the ocean.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261223-193708/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-23T19:37:12.606976Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261223-193708/photo_raw.jpg",
+      "episode_number": 19,
+      "series_length": 19
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Seals: Super Sniffers of the Sea",
       "narrator": "Bini",
