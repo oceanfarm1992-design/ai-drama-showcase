@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Seals: Super Sniffers of the Sea",
+      "narrator": "Bini",
+      "creature": "seal",
+      "language": "en",
+      "learning_objective": "Look at that seal swimming gracefully in the chilly water! Seals have a great sense of smell!",
+      "search_hook": "how do seals use their sense of smell",
+      "footage_ids": [
+        "pexels:36462780",
+        "pexels:41071113",
+        "pixabay:12480"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261223-084558/episode.mp4",
+      "published_at": "2026-12-23T08:46:00.793909Z",
+      "episode_number": 257,
+      "series_length": 257
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Magical Glowing Waves",
       "creature": "glowing plankton",
