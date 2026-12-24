@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Coral: The Floating Factories",
+      "narrator": "Tula",
+      "creature": "coral",
+      "language": "en",
+      "learning_objective": "Look at our coral! It's surrounded by a colorful underwater reef, and it reaches out with its tiny arms to catch little bits of food called plankton. Corals are wonderful creatures that help make the ocean a beautiful home for many animals.",
+      "search_hook": "how do corals feed in the ocean",
+      "footage_ids": [
+        "pexels:37981489",
+        "pixabay:265140",
+        "pixabay:48620"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261224-090036/episode.mp4",
+      "published_at": "2026-12-24T09:00:40.587535Z",
+      "episode_number": 258,
+      "series_length": 258
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Clownfish in a Cozy Home",
       "creature": "clownfish",
