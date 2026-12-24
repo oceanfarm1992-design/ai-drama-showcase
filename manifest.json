@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Colorful Snail by the Sea",
+      "creature": "flamingo tongue snail",
+      "learning_objective": "Flamingo tongue snails have pretty shells that look like bright art! They like to eat soft coral and live on beautiful reefs.",
+      "question": "Can you find the snail's colorful shell?",
+      "scene": "A bright flamingo tongue snail with a beautiful orange and black patterned shell is gently resting on a soft purple sea fan, illuminated by warm sunlight, creating a calm and cheerful underwater scene.",
+      "alt_text": "A close-up image of a flamingo tongue snail on a purple sea fan, showcasing its orange and black patterned shell.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261224-193122/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-24T19:31:26.069137Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261224-193122/photo_raw.jpg",
+      "episode_number": 20,
+      "series_length": 20
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Coral: The Floating Factories",
       "narrator": "Tula",
