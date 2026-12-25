@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Lions: The Sunbathing Stars",
+      "narrator": "Ollo",
+      "creature": "sea lion",
+      "language": "en",
+      "learning_objective": "Look at those sea lions! They're resting on the rocky shore, enjoying the warmth of the sun. Sea lions love to bask in the sun to stay warm and recharge their energy!",
+      "search_hook": "why do sea lions bask in the sun",
+      "footage_ids": [
+        "pexels:10839499",
+        "pixabay:136355",
+        "pixabay:220073"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261225-090001/episode.mp4",
+      "published_at": "2026-12-25T09:00:04.274182Z",
+      "episode_number": 259,
+      "series_length": 259
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Colorful Snail by the Sea",
       "creature": "flamingo tongue snail",
