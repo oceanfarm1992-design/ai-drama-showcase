@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Swimmer of the Sea",
+      "creature": "octopus",
+      "learning_objective": "Octopuses are very smart and can change their color to blend in with their surroundings! They have eight arms to help them explore.",
+      "question": "Can you count its eight arms?",
+      "scene": "A red day octopus swims gracefully above a colorful coral reef in clear blue water, its eight arms spread wide in the sunlight, creating a cheerful and gentle atmosphere.",
+      "alt_text": "A red day octopus with its arms spread out swimming above a vibrant coral reef in clear blue water.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261225-192004/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-25T19:20:08.291465Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261225-192004/photo_raw.jpg",
+      "episode_number": 21,
+      "series_length": 21
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Lions: The Sunbathing Stars",
       "narrator": "Ollo",
