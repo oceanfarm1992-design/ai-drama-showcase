@@ -2,6 +2,21 @@
   "episodes": [
     {
       "series_title": "Bini's Ocean Photo",
+      "title": "Starfish in the Rock Pool",
+      "creature": "starfish",
+      "learning_objective": "Starfish can regenerate lost arms. They have no heart or brain!",
+      "question": "How many arms can you see?",
+      "scene": "A bright orange starfish gently rests on a smooth rock in a clear rock pool, surrounded by tiny shells and soft green seaweed, with warm sunlight filtering through the water creating a cheerful mood.",
+      "alt_text": "A bright orange starfish in a clear rock pool, surrounded by shells and seaweed.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-062000/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-26T06:20:03.530245Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-062000/photo_raw.jpg",
+      "episode_number": 24,
+      "series_length": 24
+    },
+    {
+      "series_title": "Bini's Ocean Photo",
       "title": "Moorish Idol in Coral Paradise",
       "creature": "moorish idol",
       "learning_objective": "The Moorish idol is known for its beautiful colors and unique shape. It loves to swim around coral reefs.",
