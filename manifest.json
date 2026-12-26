@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Anemone: Gentle Wave Riders",
+      "narrator": "Dodo",
+      "creature": "sea anemone",
+      "language": "en",
+      "learning_objective": "Look at that sea anemone! It's resting on the coral reef, looking so peaceful. Sea anemones can move with the waves, gently swaying as they float!",
+      "search_hook": "how do sea anemones move with the waves",
+      "footage_ids": [
+        "pixabay:136997",
+        "pixabay:218523",
+        "pixabay:218534",
+        "pixabay:263235"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-083942/episode.mp4",
+      "published_at": "2026-12-26T08:39:46.236258Z",
+      "episode_number": 260,
+      "series_length": 260
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Starfish in the Rock Pool",
       "creature": "starfish",
