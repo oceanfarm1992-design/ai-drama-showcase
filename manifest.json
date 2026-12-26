@@ -1,6 +1,101 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Discovery",
+      "title": "Bini's Ocean Discovery: From Mangrove Forest to Icy Polar Seas",
+      "narrator": "Bini & friends",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Hello little explorers! I'm Bini the seahorse. Today, we will visit amazing habitats like the mangrove forest and icy polar seas. Let's look closely at the plants and animals that live here!",
+      "search_hook": "what animals live in a mangrove forest",
+      "footage_ids": [
+        "pexels:26730235",
+        "pexels:29621275",
+        "pexels:30281936",
+        "pexels:30623330",
+        "pexels:31018153",
+        "pexels:31496853",
+        "pexels:33587836",
+        "pexels:33847428",
+        "pexels:34138210",
+        "pexels:34385301",
+        "pexels:34493667",
+        "pexels:34588093",
+        "pexels:34712713",
+        "pexels:34781277",
+        "pexels:35057132",
+        "pexels:37116274",
+        "pexels:37716998",
+        "pexels:38334440",
+        "pexels:38364487",
+        "pexels:38651111",
+        "pexels:38956711",
+        "pexels:39017722",
+        "pexels:41561991",
+        "pexels:5277920",
+        "pexels:5548409",
+        "pexels:6286439",
+        "pexels:7318092",
+        "pexels:855228",
+        "pexels:8823187",
+        "pexels:8824369",
+        "pexels:9200972",
+        "pixabay:123273",
+        "pixabay:136350",
+        "pixabay:137317",
+        "pixabay:180705",
+        "pixabay:204390",
+        "pixabay:217271",
+        "pixabay:21795",
+        "pixabay:22183",
+        "pixabay:369494",
+        "pixabay:374657",
+        "pixabay:381940"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-123614/discovery.mp4",
+      "published_at": "2026-12-26T12:36:36.163415Z",
+      "habitats": [
+        "Sandy Beach",
+        "Mangrove Forest",
+        "Lagoon",
+        "Shipwreck Reef",
+        "Seaweed Forest"
+      ],
+      "chapters": [
+        [
+          "0:00",
+          "Welcome"
+        ],
+        [
+          "0:14",
+          "Sandy Beach"
+        ],
+        [
+          "2:09",
+          "Mangrove Forest"
+        ],
+        [
+          "4:14",
+          "Lagoon"
+        ],
+        [
+          "5:59",
+          "Shipwreck Reef"
+        ],
+        [
+          "7:58",
+          "Seaweed Forest"
+        ],
+        [
+          "8:49",
+          "Goodbye"
+        ]
+      ],
+      "video_url_wide": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-123614/discovery_wide.mp4",
+      "episode_number": 7,
+      "series_length": 7
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Anemone: Gentle Wave Riders",
       "narrator": "Dodo",
