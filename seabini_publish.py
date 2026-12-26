@@ -225,26 +225,39 @@ def _captions(title: str, objective: str, series_title: str = "SEABINI", narrato
     return {"youtube": yt_desc, "tiktok": tt_text, "facebook": fb_text}
 
 
+def _fit(text: str, limit: int) -> str:
+    """Cut to `limit` as the platforms count it: in UTF-16 units, so an emoji
+    counts 2. A plain [:100] let a 99-character title with an emoji through
+    and YouTube rejected it as over 100 (2026-12-26)."""
+    out, n = "", 0
+    for ch in text:
+        n += 2 if ord(ch) > 0xFFFF else 1
+        if n > limit:
+            break
+        out += ch
+    return out.rstrip(" |🌊")
+
+
 def _video_titles(title: str, series_title: str, search_hook: str, creature: str = "") -> tuple:
     """(youtube_title, tiktok_title). The YouTube title is its strongest
     search signal, so real-footage episodes lead with the search question,
     then "<animal> for kids". No #Shorts: YouTube detects Shorts by format,
     and the tag only spent characters."""
     if series_title == PHOTO_WEEK:
-        return f"{title} 🌊 Sea Animals for Kids"[:100], f"{title} 🌊"[:90]
+        return _fit(f"{title} 🌊 Sea Animals for Kids", 100), _fit(f"{title} 🌊", 90)
     if series_title == DISCOVERY:
         hook = f"{search_hook[0].upper()}{search_hook[1:]}?" if search_hook else ""
         full = f"{hook} 🌊 {title}" if hook else title
-        return full[:100], full[:90]
+        return _fit(full, 100), _fit(full, 90)
     if series_title == "Bini's Real Ocean":
         hook = f"{search_hook[0].upper()}{search_hook[1:]}?" if search_hook else title
         topic = f"Real {_creature_plural(creature)} for Kids" if creature else "Real Sea Animals for Kids"
         yt = f"{hook} 🌊 {topic} | Bini's Real Ocean"
-        if len(yt) > 100:
+        if len(yt.encode('utf-16-le')) // 2 > 100:
             yt = f"{hook} 🌊 {topic}"
-        return yt[:100], f"{hook} 🌊 {title}"[:90]
-    return (f"SEABINI | {title} 🌊 | Kids Ocean Cartoon | #Shorts"[:100],
-            f"SEABINI | {title} 🌊"[:90])
+        return _fit(yt, 100), _fit(f"{hook} 🌊 {title}", 90)
+    return (_fit(f"SEABINI | {title} 🌊 | Kids Ocean Cartoon | #Shorts", 100),
+            _fit(f"SEABINI | {title} 🌊", 90))
 
 
 def _buffer_post(channel_id: str, service: str, video_url: str,
