@@ -6,7 +6,7 @@ Run: python bini_real_episode.py ["optional theme"] out.mp4 [character]
 Mirrors seabini_render.build_episode()'s stitching pattern so both series
 produce consistent output (same W/H/FPS, same audio-mixing approach).
 """
-import json, pathlib, random, re, subprocess, sys, urllib.request, wave
+import datetime, json, pathlib, random, re, subprocess, sys, urllib.request, wave
 import numpy as np
 from moviepy.editor import ImageSequenceClip
 
@@ -193,6 +193,11 @@ def build_real_episode(theme, out_path, character="bini"):
             "character": character, "narrator": name, "search_hook": hook,
             "footage_ids": sorted(used_clips - recent_clips),
             "learning_objective": _objective(narrations[0])}
+    # Buffer allows one YouTube post per day. Saturday's Ocean Discovery and
+    # Sunday's Photos of the Week need that slot, so the daily short skips
+    # YouTube on weekends (UTC, the same clock the crons run on).
+    if datetime.datetime.now(datetime.timezone.utc).weekday() >= 5:
+        meta["platforms"] = ["tiktok", "facebook"]
     pathlib.Path("episode_meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     return out_path
 
