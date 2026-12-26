@@ -2,6 +2,21 @@
   "episodes": [
     {
       "series_title": "Bini's Ocean Photo",
+      "title": "Garden Eels in the Sand",
+      "creature": "garden eels",
+      "learning_objective": "Garden eels live in sandy areas of the ocean. They love to peek out and look for food!",
+      "question": "How many garden eels can you spot?",
+      "scene": "A group of slender garden eels swaying gently from their sandy homes on the ocean floor, with soft sunlight filtering through the water creating a calm, peaceful atmosphere.",
+      "alt_text": "A group of garden eels gracefully poking out of the sandy sea floor under gentle sunlight.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-060902/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-26T06:09:06.174499Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-060902/photo_raw.jpg",
+      "episode_number": 22,
+      "series_length": 22
+    },
+    {
+      "series_title": "Bini's Ocean Photo",
       "title": "Swimmer of the Sea",
       "creature": "octopus",
       "learning_objective": "Octopuses are very smart and can change their color to blend in with their surroundings! They have eight arms to help them explore.",
