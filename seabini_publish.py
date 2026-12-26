@@ -31,6 +31,7 @@ _BUFFER_CHANNELS = {
 # Facebook Reels rejects anything longer than 1m30s (Buffer InvalidInputError);
 # long videos go up as regular Facebook video posts instead (type "post").
 _MAX_REEL_SEC = 90.0
+_MAX_SHORT_SEC = 180.0  # YouTube Shorts limit; longer videos post as regular videos
 _RETRY_DELAYS = (5, 15, 45)  # seconds between attempts on GitHub 5xx / network errors
 # Buffer sometimes can't fetch a just-uploaded release asset yet ("Video could
 # not be read from its URL" took out a whole day on 2026-11-08); one delayed
@@ -248,7 +249,8 @@ def _video_titles(title: str, series_title: str, search_hook: str, creature: str
 
 def _buffer_post(channel_id: str, service: str, video_url: str,
                  captions: dict, title: str, series_title: str = SERIES_TITLE,
-                 search_hook: str = "", creature: str = "", facebook_type: str = "reel") -> tuple:
+                 search_hook: str = "", creature: str = "", facebook_type: str = "reel",
+                 youtube_type: str = "") -> tuple:
     """(posted, error message)."""
     text = captions.get(service, captions["youtube"])
     assets = [{"video": {"url": video_url, "metadata": {"title": title}}}]
@@ -265,6 +267,10 @@ def _buffer_post(channel_id: str, service: str, video_url: str,
             "embeddable": True,
             "notifySubscribers": True,
         }
+        # Without a type Buffer posts a Short (vertical, max 3 min) and rejects
+        # the landscape Ocean Discovery cut; long or wide videos are regular videos.
+        if youtube_type:
+            metadata["youtube"]["type"] = youtube_type
     if service == "tiktok":
         metadata["tiktok"] = {
             "title": tt_title,
@@ -344,8 +350,10 @@ def _post_all_channels(video_url: str, title: str, objective: str, series_title:
         retry = {}
         for service, channel_id in todo.items():
             url = (service_urls or {}).get(service, video_url)
+            long_form = url != video_url or (duration or 0) > _MAX_SHORT_SEC
             ok, err = _buffer_post(channel_id, service, url, caps, title, series_title,
-                                   search_hook, creature, facebook_type)
+                                   search_hook, creature, facebook_type,
+                                   "regularVideo" if long_form else "")
             if ok:
                 continue
             if attempt == 0 and _UNREADABLE in err:
