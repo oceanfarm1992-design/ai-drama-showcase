@@ -381,10 +381,29 @@ def _fb_direct_enabled() -> bool:
     return bool(os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
 
 
+_FB_TOKEN_CACHE = {}
+
+
+def _fb_page_token(page: str) -> str:
+    """A system-user or user token can't post itself; swap it for the Page's own
+    token when Facebook hands one out. A Page token is used as it is."""
+    if page in _FB_TOKEN_CACHE:
+        return _FB_TOKEN_CACHE[page]
+    token = os.environ["FB_PAGE_TOKEN"]
+    url = f"{_FB_GRAPH}/{page}?" + urllib.parse.urlencode({"fields": "access_token", "access_token": token})
+    try:
+        with urllib.request.urlopen(url, timeout=30, context=_SSL_CTX) as r:
+            token = json.loads(r.read().decode()).get("access_token") or token
+    except Exception:
+        pass  # keep the token as given; the post itself reports any error
+    _FB_TOKEN_CACHE[page] = token
+    return token
+
+
 def _fb_direct_post(kind: str, media_url: str, text: str, title: str = "") -> bool:
     """kind "video" or "photo"; Facebook fetches the media from its public URL."""
-    page = os.environ["FB_PAGE_ID"]
-    fields = {"access_token": os.environ["FB_PAGE_TOKEN"]}
+    page = os.environ["FB_PAGE_ID"].strip()
+    fields = {"access_token": _fb_page_token(page)}
     if kind == "video":
         endpoint, fields = "videos", {**fields, "file_url": media_url, "description": text, "title": title[:250]}
     else:
