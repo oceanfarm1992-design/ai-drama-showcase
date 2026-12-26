@@ -2,6 +2,21 @@
   "episodes": [
     {
       "series_title": "Bini's Ocean Photo",
+      "title": "Moorish Idol in Coral Paradise",
+      "creature": "moorish idol",
+      "learning_objective": "The Moorish idol is known for its beautiful colors and unique shape. It loves to swim around coral reefs.",
+      "question": "Can you count its beautiful stripes?",
+      "scene": "A colorful Moorish idol fish swims peacefully among vibrant coral in a sunny, clear ocean, its black, white, and yellow stripes shining in the gentle light.",
+      "alt_text": "A Moorish idol fish with striking black, white, and yellow stripes swims in a colorful coral reef.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-061251/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-26T06:12:54.910219Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261226-061251/photo_raw.jpg",
+      "episode_number": 23,
+      "series_length": 23
+    },
+    {
+      "series_title": "Bini's Ocean Photo",
       "title": "Garden Eels in the Sand",
       "creature": "garden eels",
       "learning_objective": "Garden eels live in sandy areas of the ocean. They love to peek out and look for food!",
