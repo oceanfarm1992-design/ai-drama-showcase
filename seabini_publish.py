@@ -11,7 +11,7 @@ long-form video; the default "reel" is for shorts), add "extra_videos"
 platform with "platform_video" ({service: cut name}; the main file is the
 "portrait" cut).
 """
-import base64, os, sys, json, datetime, pathlib, shutil, ssl, subprocess, time, urllib.error, urllib.request
+import base64, os, sys, json, datetime, pathlib, shutil, ssl, subprocess, time, urllib.error, urllib.parse, urllib.request
 
 try:
     import certifi
@@ -351,6 +351,10 @@ def _post_all_channels(video_url: str, title: str, objective: str, series_title:
         for service, channel_id in todo.items():
             url = (service_urls or {}).get(service, video_url)
             long_form = url != video_url or (duration or 0) > _MAX_SHORT_SEC
+            if service == "facebook" and _fb_direct_enabled():
+                if not _fb_direct_post("video", url, caps.get("facebook", caps["youtube"]), title):
+                    failed.append(service)
+                continue
             ok, err = _buffer_post(channel_id, service, url, caps, title, series_title,
                                    search_hook, creature, facebook_type,
                                    "regularVideo" if long_form else "")
@@ -368,12 +372,47 @@ def _post_all_channels(video_url: str, title: str, objective: str, series_title:
     return failed
 
 
+# Direct Facebook posting through the Graph API, used instead of Buffer when
+# FB_PAGE_ID and FB_PAGE_TOKEN (a Page access token) are set as secrets.
+_FB_GRAPH = "https://graph.facebook.com/v21.0"
+
+
+def _fb_direct_enabled() -> bool:
+    return bool(os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
+
+
+def _fb_direct_post(kind: str, media_url: str, text: str, title: str = "") -> bool:
+    """kind "video" or "photo"; Facebook fetches the media from its public URL."""
+    page = os.environ["FB_PAGE_ID"]
+    fields = {"access_token": os.environ["FB_PAGE_TOKEN"]}
+    if kind == "video":
+        endpoint, fields = "videos", {**fields, "file_url": media_url, "description": text, "title": title[:250]}
+    else:
+        endpoint, fields = "photos", {**fields, "url": media_url, "caption": text}
+    req = urllib.request.Request(f"{_FB_GRAPH}/{page}/{endpoint}",
+                                 data=urllib.parse.urlencode(fields).encode(), method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=300, context=_SSL_CTX) as r:
+            body = json.loads(r.read().decode())
+        print(f"[Facebook] Posted {kind} → id={body.get('post_id') or body.get('id')}")
+        return True
+    except urllib.error.HTTPError as e:
+        err = e.read().decode(errors="replace")
+        # Never echo the request, which holds the token; the error body does not.
+        print(f"[Facebook] {kind} post failed: HTTP {e.code} {err[:500]}")
+    except Exception as e:  # network errors
+        print(f"[Facebook] {kind} post failed: {type(e).__name__}")
+    return False
+
+
 PHOTO_SERIES = "Bini's Ocean Photo"
 _PHOTO_TAGS_TT = "#oceananimals #sealife #animalsforkids #kidslearning #oceanforkids"
 _PHOTO_TAGS_FB = "#OceanAnimals #SeaLife #AnimalsForKids #KidsLearning #Preschool #OceanForKids"
 
 
 def _photo_post(channel_id: str, service: str, image_url: str, text: str, title: str, alt_text: str) -> bool:
+    if service == "facebook" and _fb_direct_enabled():
+        return _fb_direct_post("photo", image_url, text)
     metadata = {}
     if service == "facebook":
         metadata["facebook"] = {"type": "post"}
