@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Manta Rays: The Ocean's Oceanic Dancers",
+      "narrator": "Pipi",
+      "creature": "manta ray",
+      "language": "en",
+      "learning_objective": "Look at the manta ray swimming gracefully with divers nearby! It's like a beautiful dance in the water. Sea turtles love to munch on seagrass!",
+      "search_hook": "how do manta rays dance underwater",
+      "footage_ids": [
+        "pexels:35615607",
+        "pexels:41255041",
+        "pixabay:185135"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261227-084821/episode.mp4",
+      "published_at": "2026-12-27T08:48:24.691348Z",
+      "episode_number": 261,
+      "series_length": 261
+    },
+    {
       "series_title": "Bini's Ocean Discovery",
       "title": "Bini's Ocean Discovery: From Mangrove Forest to Icy Polar Seas",
       "narrator": "Bini & friends",
