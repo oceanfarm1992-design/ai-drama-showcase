@@ -1,6 +1,20 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photos of the Week",
+      "title": "Ocean Photos of the Week: Clownfish, Flamingo Tongue Snail & More",
+      "narrator": "Bini",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Clownfish have a special friendship with sea anemones. They are safe from predators when they stay close to their anemone friends.",
+      "search_hook": "sea animals for kids",
+      "footage_ids": [],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261227-201422/week.mp4",
+      "published_at": "2026-12-27T20:14:25.236370Z",
+      "episode_number": 3,
+      "series_length": 3
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Bubbles and Penguins",
       "creature": "penguin",
