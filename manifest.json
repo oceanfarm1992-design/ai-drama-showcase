@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Bubbles and Penguins",
+      "creature": "penguin",
+      "learning_objective": "Penguins are excellent swimmers! They use their wings to glide through the water like fish.",
+      "question": "Can you find the bubbles the penguin made?",
+      "scene": "A playful penguin swims gracefully underwater, leaving a trail of shimmering silver bubbles in a bright, clear ocean.",
+      "alt_text": "A cheerful penguin swims underwater surrounded by sparkling bubbles in a sunny ocean.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261227-182914/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-27T18:29:18.253857Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261227-182914/photo_raw.jpg",
+      "episode_number": 25,
+      "series_length": 25
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Manta Rays: The Ocean's Oceanic Dancers",
       "narrator": "Pipi",
