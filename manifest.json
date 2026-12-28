@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Seagulls: The Curious Beachcombers",
+      "narrator": "Bini",
+      "creature": "seagull",
+      "language": "en",
+      "learning_objective": "Look at the seagull! It's standing on the sandy beach, exploring everywhere. Seagulls love to wander along the shore!",
+      "search_hook": "what do seagulls do on the beach",
+      "footage_ids": [
+        "pexels:34238039",
+        "pexels:34314975",
+        "pexels:34956188",
+        "pixabay:184185"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261228-094806/episode.mp4",
+      "published_at": "2026-12-28T09:48:23.418950Z",
+      "episode_number": 262,
+      "series_length": 262
+    },
+    {
       "series_title": "Bini's Ocean Photos of the Week",
       "title": "Ocean Photos of the Week: Clownfish, Flamingo Tongue Snail & More",
       "narrator": "Bini",
