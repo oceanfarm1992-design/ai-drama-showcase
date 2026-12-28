@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Colorful Sea Slug Adventure",
+      "creature": "nudibranch",
+      "learning_objective": "Nudibranchs are often called sea slugs and can come in many bright colors! They have special parts on their heads called rhinophores that help them smell their food.",
+      "question": "Can you find the orange spots on its body?",
+      "scene": "A colorful nudibranch sea slug with a purple-blue body and orange spots gently crawls on vibrant coral in a clear, warm ocean, basking in soft sunlight.",
+      "alt_text": "A colorful nudibranch sea slug with a purple-blue body and orange spots moving slowly on bright coral.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261228-232346/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-28T23:23:49.198561Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261228-232346/photo_raw.jpg",
+      "episode_number": 26,
+      "series_length": 26
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Seagulls: The Curious Beachcombers",
       "narrator": "Bini",
