@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Bouncy Boxfish in Coral",
+      "creature": "boxfish",
+      "learning_objective": "Boxfish are known for their unique shape and bright colors. They often live among coral reefs.",
+      "question": "Can you find all the spots on its body?",
+      "scene": "A cheerful yellow boxfish with black spots is swimming gracefully near bright coral in a sunny ocean, creating a joyful and peaceful atmosphere.",
+      "alt_text": "A yellow boxfish with black spots swims in front view near colorful coral in the ocean.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261229-204744/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-29T20:47:48.286259Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261229-204744/photo_raw.jpg",
+      "episode_number": 27,
+      "series_length": 27
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Turtles: Eating with Grace",
       "narrator": "Tula",
