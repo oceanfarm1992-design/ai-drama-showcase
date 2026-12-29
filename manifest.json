@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Turtles: Eating with Grace",
+      "narrator": "Tula",
+      "creature": "sea turtle",
+      "language": "en",
+      "learning_objective": "Look at this sea turtle swimming over a colorful coral reef! Sea turtles love to munch on seagrass!",
+      "search_hook": "how do sea turtles eat their food",
+      "footage_ids": [
+        "pexels:39373501",
+        "pexels:39688110",
+        "pixabay:244754"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261229-093013/episode.mp4",
+      "published_at": "2026-12-29T09:30:17.776693Z",
+      "episode_number": 263,
+      "series_length": 263
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Colorful Sea Slug Adventure",
       "creature": "nudibranch",
