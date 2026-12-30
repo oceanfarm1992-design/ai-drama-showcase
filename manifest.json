@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Glowing Moon Jellyfish Adventure",
+      "creature": "jellyfish",
+      "learning_objective": "Moon jellyfish are known for their beautiful, glowing bodies. They drift along in the ocean, using gentle movements to float.",
+      "question": "Can you imagine how it feels to float like a jellyfish?",
+      "scene": "A glowing moon jellyfish gently drifts through dark blue water, with soft light shining through its delicate bell, creating a calming and peaceful atmosphere.",
+      "alt_text": "A glowing moon jellyfish floats in dark blue water, illuminated from within.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261230-201609/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-30T20:16:13.136097Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261230-201609/photo_raw.jpg",
+      "episode_number": 28,
+      "series_length": 28
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Seahorses: The Gentle Dancers",
       "narrator": "Ollo",
