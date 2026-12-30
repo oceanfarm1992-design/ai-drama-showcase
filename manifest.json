@@ -1,6 +1,24 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Seahorses: The Gentle Dancers",
+      "narrator": "Ollo",
+      "creature": "seahorse",
+      "language": "en",
+      "learning_objective": "Look at that seahorse swimming around! Seahorses have a clever way of holding on tight with their tails to stay safe!",
+      "search_hook": "how do seahorses hold on to things",
+      "footage_ids": [
+        "pixabay:109332",
+        "pixabay:16779",
+        "pixabay:369686"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261230-092001/episode.mp4",
+      "published_at": "2026-12-30T09:20:05.180287Z",
+      "episode_number": 264,
+      "series_length": 264
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Bouncy Boxfish in Coral",
       "creature": "boxfish",
