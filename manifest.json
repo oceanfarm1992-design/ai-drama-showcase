@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Puffing Pufferfish Fun",
+      "creature": "pufferfish",
+      "learning_objective": "Pufferfish can puff up to make themselves look bigger! They are found in warm ocean waters.",
+      "question": "Can you imagine how big it gets when it puffs up?",
+      "scene": "A round, spotted pufferfish with big eyes is swimming gracefully near colorful coral reefs, surrounded by gentle ocean light that makes the water shimmer with a friendly glow.",
+      "alt_text": "A round spotted pufferfish with big eyes swimming in clear blue water near vibrant coral.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261231-203306/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2026-12-31T20:33:09.845768Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261231-203306/photo_raw.jpg",
+      "episode_number": 29,
+      "series_length": 29
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Urchin: A Spiky Snack Time",
       "narrator": "Dodo",
