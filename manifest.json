@@ -1,6 +1,23 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Urchin: A Spiky Snack Time",
+      "narrator": "Dodo",
+      "creature": "sea urchin",
+      "language": "en",
+      "learning_objective": "This sea urchin is taking a little break on the ocean floor! Sea urchins love to munch on yummy algae!",
+      "search_hook": "what do sea urchins eat in the ocean",
+      "footage_ids": [
+        "pexels:35788950",
+        "pixabay:253708"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20261231-092341/episode.mp4",
+      "published_at": "2026-12-31T09:23:49.061739Z",
+      "episode_number": 265,
+      "series_length": 265
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Glowing Moon Jellyfish Adventure",
       "creature": "jellyfish",
