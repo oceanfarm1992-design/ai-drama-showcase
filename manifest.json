@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "Colorful Coral Paradise",
+      "creature": "coral reef",
+      "learning_objective": "Coral reefs are home to many fish and other sea creatures. They are often called the 'rainforests of the sea' because of their rich diversity.",
+      "question": "Can you find all the different colors of fish swimming around?",
+      "scene": "A vibrant coral reef filled with colorful corals and small tropical fish swimming gracefully in clear water, illuminated by warm sunlight filtering from above, creating a cheerful and peaceful atmosphere.",
+      "alt_text": "A bright coral reef with colorful corals and tiny tropical fish swimming in sunny water.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270101-205231/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2027-01-01T20:52:35.557217Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270101-205231/photo_raw.jpg",
+      "episode_number": 30,
+      "series_length": 30
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Jellyfish: A Colorful Show",
       "narrator": "Pipi",
