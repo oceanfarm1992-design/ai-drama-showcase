@@ -1,6 +1,25 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Jellyfish: A Colorful Show",
+      "narrator": "Pipi",
+      "creature": "jellyfish",
+      "language": "en",
+      "learning_objective": "Wow, look at that jellyfish! Isn’t that amazing? Jellyfish can change colors to help them blend in with their surroundings!",
+      "search_hook": "why do jellyfish change colors",
+      "footage_ids": [
+        "pexels:8837845",
+        "pixabay:110877",
+        "pixabay:26818",
+        "pixabay:353460"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270101-094359/episode.mp4",
+      "published_at": "2027-01-01T09:44:02.630608Z",
+      "episode_number": 266,
+      "series_length": 266
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Puffing Pufferfish Fun",
       "creature": "pufferfish",
