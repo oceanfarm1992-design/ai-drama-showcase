@@ -1,6 +1,21 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Photo",
+      "title": "A Shrimp's Colorful Home",
+      "creature": "cleaner shrimp",
+      "learning_objective": "Cleaner shrimp help keep other sea animals clean by removing tiny dirt and parasites from them. They are often found on coral reefs!",
+      "question": "Can you find all the stripes on its back?",
+      "scene": "A bright red and white striped cleaner shrimp with long white antennae sits happily on colorful coral in a warm, sunny ocean, creating a cheerful and peaceful atmosphere.",
+      "alt_text": "A red and white striped cleaner shrimp resting on colorful coral with long white antennae.",
+      "image_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270102-185733/photo.jpg",
+      "footage_ids": [],
+      "published_at": "2027-01-02T18:57:36.932304Z",
+      "image_raw_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270102-185733/photo_raw.jpg",
+      "episode_number": 31,
+      "series_length": 31
+    },
+    {
       "series_title": "Bini's Ocean Discovery",
       "title": "Bini's Ocean Discovery: From Rocky Shore to Seaweed Forest",
       "narrator": "Bini & friends",
