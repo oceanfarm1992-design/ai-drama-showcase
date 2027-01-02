@@ -1,6 +1,90 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Ocean Discovery",
+      "title": "Bini's Ocean Discovery: From Rocky Shore to Seaweed Forest",
+      "narrator": "Bini & friends",
+      "creature": "",
+      "language": "en",
+      "learning_objective": "Hello little explorers! I'm Bini, your friendly seahorse. Today, we will visit many amazing ocean habitats! Get ready to look closely and see all the wonderful creatures that live in the sea.",
+      "search_hook": "what animals live in a seaweed forest",
+      "footage_ids": [
+        "pexels:10106769",
+        "pexels:13086628",
+        "pexels:29206625",
+        "pexels:31429599",
+        "pexels:32963240",
+        "pexels:33377735",
+        "pexels:34523012",
+        "pexels:34537501",
+        "pexels:34613561",
+        "pexels:34617577",
+        "pexels:34660523",
+        "pexels:34958892",
+        "pexels:36544011",
+        "pexels:38579846",
+        "pexels:38777597",
+        "pexels:38982824",
+        "pexels:4029955",
+        "pexels:40392580",
+        "pexels:5623592",
+        "pexels:6473346",
+        "pexels:6981292",
+        "pexels:8093051",
+        "pexels:8823198",
+        "pexels:8950653",
+        "pixabay:123270",
+        "pixabay:134739",
+        "pixabay:140295",
+        "pixabay:191070",
+        "pixabay:214929",
+        "pixabay:251961",
+        "pixabay:251968",
+        "pixabay:253704",
+        "pixabay:273753",
+        "pixabay:333999",
+        "pixabay:49682",
+        "pixabay:72556"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270102-123049/discovery.mp4",
+      "published_at": "2027-01-02T12:31:33.604353Z",
+      "habitats": [
+        "Rocky Shore",
+        "Seagrass Meadow",
+        "Coral Reef",
+        "Shipwreck Reef"
+      ],
+      "chapters": [
+        [
+          "0:00",
+          "Welcome"
+        ],
+        [
+          "0:14",
+          "Rocky Shore"
+        ],
+        [
+          "2:59",
+          "Seagrass Meadow"
+        ],
+        [
+          "4:37",
+          "Coral Reef"
+        ],
+        [
+          "7:06",
+          "Shipwreck Reef"
+        ],
+        [
+          "8:29",
+          "Goodbye"
+        ]
+      ],
+      "video_url_wide": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270102-123049/discovery_wide.mp4",
+      "episode_number": 8,
+      "series_length": 8
+    },
+    {
       "series_title": "Bini's Real Ocean",
       "title": "Sea Otters: The Floating Fur Balls",
       "narrator": "Bini",
