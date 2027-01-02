@@ -1,6 +1,23 @@
 {
   "episodes": [
     {
+      "series_title": "Bini's Real Ocean",
+      "title": "Sea Otters: The Floating Fur Balls",
+      "narrator": "Bini",
+      "creature": "sea otter",
+      "language": "en",
+      "learning_objective": "Oh, look! Those otters are floating gently among the beautiful pink water lilies. They keep their fur super clean to stay warm!",
+      "search_hook": "how do sea otters stay warm in cold water",
+      "footage_ids": [
+        "pexels:34197900",
+        "pixabay:396068"
+      ],
+      "video_url": "https://github.com/oceanfarm1992-design/ai-drama-showcase/releases/download/seabini-20270102-091442/episode.mp4",
+      "published_at": "2027-01-02T09:14:46.825966Z",
+      "episode_number": 267,
+      "series_length": 267
+    },
+    {
       "series_title": "Bini's Ocean Photo",
       "title": "Colorful Coral Paradise",
       "creature": "coral reef",
